@@ -1,0 +1,50 @@
+<?php $title = $product['name']; $multi = count($variants) > 1; ?>
+<nav class="krumen" aria-label="Brotkrumen">
+  <a href="/">Startseite</a> /
+  <?php if ($parent): ?><a href="<?= e(url('/kategorie/' . $parent['slug'])) ?>"><?= e($parent['name']) ?></a> /<?php endif; ?>
+  <a href="<?= e(url('/kategorie/' . $category['slug'])) ?>"><?= e($category['name']) ?></a> /
+  <span aria-current="page"><?= e($product['name']) ?></span>
+</nav>
+
+<div class="produkt">
+  <div class="bild bild--gross bild--<?= $product['id'] % 4 ?>" role="img" aria-label="Platzhalter für das Produktfoto"></div>
+  <div class="produkt__info">
+    <?php if ($product['is_featured']): ?><span class="badge">Angebot</span><?php endif; ?>
+    <h1><?= e($product['name']) ?></h1>
+    <p class="lead"><?= e($product['description']) ?></p>
+    <p class="preis preis--gross"><?= e(format_euro($product['price_cents'])) ?></p>
+    <?php $grundpreis = base_price($product['price_cents'], $product['content_qty'], $product['unit']); ?>
+    <p class="klein"><?php if ($grundpreis): ?>Grundpreis <?= e($grundpreis) ?> · <?php endif; ?>inkl. MwSt., zzgl. Versand</p>
+
+    <?php if ($multi): ?>
+    <h2 class="h-klein" id="groesse-titel">Größe wählen</h2>
+    <ul class="groessen" aria-labelledby="groesse-titel">
+      <?php foreach ($variants as $v): ?>
+      <li>
+        <?php if ($v['stock'] == 0): ?><span class="groesse groesse--aus" title="ausverkauft"><?= e($v['size']) ?><span class="sr"> (ausverkauft)</span></span>
+        <?php elseif ($selected && $v['size'] === $selected['size']): ?><span class="groesse groesse--an" aria-current="true"><?= e($v['size']) ?></span>
+        <?php else: ?><a class="groesse" href="<?= e(url('/produkt/' . $product['slug'], ['groesse' => $v['size']])) ?>"><?= e($v['size']) ?></a><?php endif; ?>
+      </li>
+      <?php endforeach; ?>
+    </ul>
+    <?php endif; ?>
+
+    <p class="verfuegbar"><?php
+      if (!$selected) {
+          echo 'Zurzeit ausverkauft.';
+      } else {
+          echo $multi ? 'Größe ' . e($selected['size']) . ': ' : '';
+          echo $selected['stock'] > 3 ? 'auf Lager' : 'nur noch ' . (int) $selected['stock'] . ' auf Lager';
+      }
+    ?></p>
+
+    <?php if ($multi): ?>
+    <p class="hinweis">Größe finden: Fuß im Stehen messen und 12 bis 17 mm Zugabe rechnen.</p>
+    <?php endif; ?>
+
+    <?php /* Der Warenkorb (UC06) ist der nächste Bauabschnitt. */ ?>
+    <button class="btn btn--breit" type="button" disabled>In den Warenkorb</button>
+    <p class="klein">Der Warenkorb folgt im nächsten Bauabschnitt.</p>
+    <?php if ($selected): ?><p class="klein">Art.-Nr. <?= e($selected['sku']) ?></p><?php endif; ?>
+  </div>
+</div>

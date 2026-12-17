@@ -1,0 +1,50 @@
+# KI-Protokoll
+
+Die Aufgabenstellung verlangt offenzulegen, an welchen Stellen und wie KI geholfen hat,
+wie hilfreich das war und welche kritischen Punkte aufgefallen sind.
+Die Tabelle hält fest, was die KI beigetragen und was ich selbst entschieden habe.
+Die Spalte „Meine Bewertung“ und die Reflexion schreibe ich selbst.
+
+Werkzeug: Claude (Anthropic), im Chat und im Sprachgespräch, mit Websuche,
+Zugriff auf den Projektordner und einem gemeinsamen Konzept-Dokument.
+
+## Verlauf
+
+| Datum | Schritt der Aufgabe | Was die KI beigetragen hat | Meine Entscheidung und Eigenleistung | Wie geprüft | Meine Bewertung |
+| --- | --- | --- | --- | --- | --- |
+| 14.12.2026 | Aufgabenwahl und Vorgehen | Empfahl das Webforum als schnellste Variante; Vorschlag für Ablauf, rechtliche Regeln (KI-Nutzung, Plagiat, Anonymisierung) und Portfolio-Version | Webshop gewählt | | |
+| 14.12.2026 | Zielgruppe, Rollen, Use Cases, Funktionsumfang | Entwurf: 3 Rollen, 17 Use Cases mit Priorität (MoSCoW), MVP und Ausbaustufen | | | |
+| 14.12.2026 | Zahlung und Compliance | Recherche und Entwurf zu DSGVO, Gastbestellung (DSK-Beschluss 2022, OLG Hamburg 2025), PCI DSS, PSD2, Button-Lösung, Grundpreis; Zahlungsablauf | PayPal statt Stripe gewählt | Quellen im Konzept verlinkt | |
+| 14.12.2026 | Datenmodell | ER-Diagramm mit 7 Tabellen, u. a. Größen als Varianten und Preis-Kopie in Bestellungen | | | |
+| 14.12.2026 | Produktdaten | Recherche der Beispiel-API DummyJSON | Idee, Produktdaten per API zu laden | Später verworfen: Die API enthält keine Kinderschuhe | |
+| 15.12.2026 | Sortiment und Zielgruppe | Vorschläge für eine Nische; Hinweis, im Bericht nur erfundene Marken zu nutzen | Eingrenzung auf Lauflern- und Kleinkinderschuhe aus eigener Branchenkenntnis | | |
+| 15.12.2026 | Shopname | Viele Namensvorschläge aus Märchen | Eigene Recherche: mehrere Vorschläge waren schon vergeben; „Wichtelschritt“ als Arbeitstitel behalten | | |
+| 15.12.2026 | UI-Skizzen | 6 Seiten als klickbarer Prototyp; Sichtprüfung mit Korrektur von Umbrüchen und Rahmenhöhen | | | |
+| 15.12.2026 | Technik und Datenhaltung | Vergleich PHP, Java und Python sowie SQLite, MySQL und PostgreSQL; zuerst PHP empfohlen, dann Python wegen meiner Vorerfahrung | Zuerst Python mit Flask und SQLite gewählt, später auf PHP umgestellt (siehe unten) | Mitschriften der Sprechstunden | |
+| 15.12.2026 | Service-Ideen (Kreativität) | Größenberater vorgeschlagen (Zugabe einstellbar, Startwert 12 mm); Hinweis auf Datensparsamkeit beim Kinderprofil; Empfehlung, die Videoberatung als Ausbaustufe zu führen | Eigene Ideen: Kinderprofil, Fußscan per iPhone-App, Videoberatung. Größenberater und Kinderprofil ins MVP, Fußscan und Videoberatung als Ausbaustufe | | |
+| 15.12.2026 | Code-Grundgerüst Katalog | Flask-App, Datenbankschema, 30 synthetische Produkte, Templates, CSS und 19 automatische Tests | | Tests liefen durch; Python-Fassung liegt im Ordner _archiv | |
+| 15.12.2026 | Text des Projektberichts | ChatGPT: Ausformulierung des diktierten Textes und Rechtschreibung | Inhalte, Gliederung und Aussagen selbst diktiert; Endfassung selbst gelesen | Gegen den eigenen Projektstand gelesen | |
+| 15.12.2026 | Form des Projektberichts | Claude: Umstellung von Ich-Form auf dritte Person laut Prüfungsleitfaden; Formulierungen wie „laut README“ direkt gefasst; Zählfehler „drei Ansätze“ zu „vier“ korrigiert | Auftrag zur reinen Formänderung; Inhalt unverändert | Änderungen selbst gegengelesen | |
+| 15.12.2026 | Prüfung der Vorgaben | Prüfungsleitfaden, Aufgabenstellung und Mitschriften zweier Sprechstunden ausgewertet: Ich-Form vermeiden, Abgabe als PDF über myCampus, Code im Anhang oder als öffentlicher GitHub-Link, Python laut Tutor unerwünscht bzw. nur nach Rückfrage | Entscheidung: kein Python, Umstellung auf PHP | Aussagen in den Mitschriften selbst nachgelesen | |
+| 15.12.2026 | Umstellung auf PHP | Katalog von Python/Flask nach PHP 8 ohne Framework übertragen: Front Controller, Repository mit PDO, Templates mit Maskierung, CSRF-Hilfen, eigener kleiner Testlauf mit 22 Tests | PHP gewählt (Standard der Aufgabenstellung); PHP selbst per Homebrew installiert | Alle 22 Tests bestanden; Seiten im Browser geprüft | |
+
+## Was nicht auf Anhieb stimmte
+
+Beobachtungen als Grundlage für die eigene Reflexion:
+
+- Ein von der KI geschriebener Test war falsch. Er erwartete ein Produkt auf Seite 1, das wegen der Seitenaufteilung auf Seite 2 stand. Der Testlauf zeigte den Fehler, danach wurde der Test korrigiert.
+- Im ersten CSS fehlte der Abstand unter dem Seitenkopf. Das fiel erst bei der Sichtprüfung auf.
+- In den UI-Skizzen brach der Warenkorb-Button um, und zwei Seiten waren zu kurz. Auch das fiel erst bei der Sichtprüfung auf.
+- Die KI hat ihre Namensvorschläge nicht auf bestehende Marken geprüft; mehrere waren schon vergeben.
+- Die Technikempfehlung änderte sich von PHP zu Python, als meine Vorerfahrung berücksichtigt wurde.
+- Rechtliche Aussagen stützen sich auf verlinkte Quellen. Die KI ersetzt keine Rechtsberatung.
+- Die KI hat zuerst Python empfohlen, ohne die Vorgaben des Tutors aus den Sprechstunden zu kennen. Erst die Mitschriften zeigten, dass Python unerwünscht ist; das kostete eine Umstellung.
+- Bei der Übertragung nach PHP war ein Fehler in der Größenanzeige („Gr. 19–24“): PHP las den Gedankenstrich als Teil des Variablennamens. Der Test zur Größenanzeige hat das aufgedeckt.
+
+## Noch selbst zu prüfen
+
+- [ ] Shop nach der README lokal starten und alle Seiten durchklicken
+- [ ] Code Datei für Datei lesen und jede Stelle erklären können
+- [ ] Quellen zu DSGVO, Gastbestellung, PCI DSS und PayPal selbst lesen
+- [ ] Mitschrift der Sprechstunde vom 10.12.2026 erstellen und auf neue Vorgaben prüfen
+- [ ] Spalte „Meine Bewertung“ und die Reflexion in eigenen Worten ergänzen

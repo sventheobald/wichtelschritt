@@ -1,0 +1,192 @@
+<?php
+/**
+ * Funktions- und Sicherheitstests für den Katalog (UC01–UC05).
+ * Aufruf:  php tests/KatalogTest.php
+ *
+ * Kleiner eigener Testlauf ohne zusätzliche Bibliothek: Jede Funktion test_*
+ * bekommt eine frische Testdatenbank im Arbeitsspeicher.
+ */
+require_once __DIR__ . '/../src/app.php';
+
+$_SESSION = [];
+
+// Warnungen und Hinweise gelten im Test als Fehler.
+set_error_handler(function (int $no, string $msg, string $file, int $line) {
+    throw new ErrorException($msg, 0, $no, $file, $line);
+});
+
+function get(string $path, array $query = []): array
+{
+    [$status, $headers, $body] = handle_request('GET', $path, $query);
+    return ['status' => $status, 'headers' => $headers, 'html' => $body];
+}
+
+function check(bool $condition, string $message = ''): void
+{
+    if (!$condition) {
+        throw new AssertionError($message ?: 'Bedingung nicht erfüllt');
+    }
+}
+
+function contains(string $needle, string $haystack): void
+{
+    check(str_contains($haystack, $needle), "„{$needle}“ fehlt in der Ausgabe");
+}
+
+// --- Funktionen -------------------------------------------------------------
+
+function test_startseite_zeigt_angebote_und_kategorien(): void
+{
+    $r = get('/');
+    check($r['status'] === 200);
+    contains('Lauflernschuh Wichtel', $r['html']);
+    contains('Krabbelschuhe', $r['html']);
+}
+
+function test_kategorie_enthaelt_produkte_der_unterkategorien(): void
+{
+    contains('9 Artikel', get('/kategorie/lauflernschuhe')['html']);
+}
+
+function test_unterkategorie_filtert(): void
+{
+    $html = get('/kategorie/lauflernschuhe', ['art' => 'lauflern-barfuss'])['html'];
+    contains('2 Artikel', $html);
+    contains('Barfußschuh Däumelinchen', $html);
+}
+
+function test_seitenaufteilung(): void
+{
+    contains('Seite 2 von 2', get('/kategorie/lauflernschuhe', ['seite' => '2'])['html']);
+    check(get('/kategorie/lauflernschuhe', ['seite' => '9'])['status'] === 404);
+}
+
+function test_groessenfilter_blendet_ausverkaufte_groessen_aus(): void
+{
+    // Von den 9 Lauflernschuhen ist nur "Wichtel" in Größe 22 ausverkauft.
+    contains('8 Artikel', get('/kategorie/lauflernschuhe', ['groesse' => '22'])['html']);
+}
+
+function test_sortierung_nach_preis(): void
+{
+    $html = get('/kategorie/sandalen', ['sort' => 'preis_auf'])['html'];
+    check(strpos($html, 'Sandale Muschel') < strpos($html, 'Sandale Fröschchen'));
+}
+
+function test_unbekannte_kategorie_liefert_404(): void
+{
+    check(get('/kategorie/gibt-es-nicht')['status'] === 404);
+}
+
+function test_inaktives_produkt_ist_nicht_sichtbar(): void
+{
+    check(get('/produkt/hausschuh-schlafmuetze')['status'] === 404);
+}
+
+function test_grundpreis_auf_produktseite(): void
+{
+    contains('92,67' . NBSP . '€ / 1' . NBSP . 'l', get('/produkt/lederpflege-sanft')['html']);
+}
+
+function test_ausverkaufte_groesse_ist_nicht_waehlbar(): void
+{
+    contains('Größe 19: auf Lager', get('/produkt/lauflernschuh-wichtel', ['groesse' => '22'])['html']);
+}
+
+function test_suche_findet_produkt(): void
+{
+    contains('Sandale Fröschchen', get('/suche', ['q' => 'fröschchen'])['html']);
+}
+
+// --- Sicherheit -------------------------------------------------------------
+
+function test_suche_maskiert_html(): void
+{
+    $html = get('/suche', ['q' => '<script>alert(1)</script>'])['html'];
+    check(!str_contains($html, '<script>alert(1)</script>'), 'Skript wurde nicht maskiert');
+    contains('&lt;script&gt;', $html);
+}
+
+function test_sql_injection_in_der_suche_ist_wirkungslos(): void
+{
+    $r = get('/suche', ['q' => "' OR 1=1 --"]);
+    check($r['status'] === 200);
+    contains('0 Treffer', $r['html']);
+}
+
+function test_like_platzhalter_werden_maskiert(): void
+{
+    contains('0 Treffer', get('/suche', ['q' => '%'])['html']);
+}
+
+function test_ungueltige_sortierung_faellt_auf_standard_zurueck(): void
+{
+    check(get('/kategorie/sandalen', ['sort' => '1; DROP TABLE products'])['status'] === 200);
+    check(get('/kategorie/sandalen')['status'] === 200);
+}
+
+function test_parameter_als_array_fuehren_nicht_zum_fehler(): void
+{
+    // ?q[]=x liefert in PHP ein Array statt Text; das darf nichts kaputt machen.
+    check(get('/suche', ['q' => ['x']])['status'] === 200);
+}
+
+function test_post_auf_katalogseite_ist_nicht_erlaubt(): void
+{
+    [$status] = handle_request('POST', '/suche');
+    check($status === 405);
+}
+
+function test_sicherheitsheader(): void
+{
+    $headers = get('/')['headers'];
+    check($headers['X-Content-Type-Options'] === 'nosniff');
+    check(str_contains($headers['Content-Security-Policy'], "frame-ancestors 'none'"));
+}
+
+function test_csrf_token_wird_geprueft(): void
+{
+    $token = csrf_token();
+    check(csrf_valid(['csrf_token' => $token]));
+    check(!csrf_valid(['csrf_token' => 'falsch']));
+    check(!csrf_valid([]));
+}
+
+// --- Hilfsfunktionen ----------------------------------------------------------
+
+function test_euro_format(): void
+{
+    check(format_euro(4995) === '49,95' . NBSP . '€');
+    check(format_euro(123456) === '1.234,56' . NBSP . '€');
+}
+
+function test_grundpreis_nur_mit_inhaltsangabe(): void
+{
+    check(base_price(695, 75, 'ml') === '92,67' . NBSP . '€ / 1' . NBSP . 'l');
+    check(base_price(4995, null, null) === null);
+}
+
+function test_groessenbereich(): void
+{
+    check(size_range(['19', '20', '24']) === 'Gr. 19–24');
+    check(size_range(['Einheitsgröße']) === 'Einheitsgröße');
+}
+
+// --- Testlauf -------------------------------------------------------------------
+
+$tests = array_filter(get_defined_functions()['user'], fn ($f) => str_starts_with($f, 'test_'));
+$failed = 0;
+foreach ($tests as $test) {
+    db(db_connect(':memory:'));   // frische Datenbank für jeden Test
+    init_db();
+    seed_db();
+    try {
+        $test();
+        echo "  ok    $test\n";
+    } catch (Throwable $e) {
+        $failed++;
+        echo "  FEHLER $test: {$e->getMessage()}\n";
+    }
+}
+printf("\n%d Tests, %d bestanden, %d fehlgeschlagen\n", count($tests), count($tests) - $failed, $failed);
+exit($failed ? 1 : 0);

@@ -1,0 +1,20 @@
+<?php if ($products): ?>
+<ul class="raster">
+  <?php foreach ($products as $p): ?>
+  <li class="karte">
+    <a href="<?= e(url('/produkt/' . $p['slug'])) ?>">
+      <div class="bild bild--<?= $p['id'] % 4 ?>" aria-hidden="true"></div>
+      <?php if ($p['is_featured']): ?><span class="badge">Angebot</span><?php elseif ($p['few_sizes']): ?><span class="badge badge--lila">Nur noch wenige Größen</span><?php endif; ?>
+      <span class="karte__name"><?= e($p['name']) ?></span>
+      <span class="klein"><?= e(size_range($p['sizes'])) ?></span>
+      <span class="preis"><?= e(format_euro($p['price_cents'])) ?></span>
+      <?php $grundpreis = base_price($p['price_cents'], $p['content_qty'], $p['unit']); ?>
+      <?php if ($grundpreis): ?><span class="klein">Grundpreis <?= e($grundpreis) ?></span><?php endif; ?>
+    </a>
+  </li>
+  <?php endforeach; ?>
+</ul>
+<p class="klein">Alle Preise inkl. MwSt., zzgl. Versand.</p>
+<?php else: ?>
+<p>Keine passenden Produkte gefunden.</p>
+<?php endif; ?>
