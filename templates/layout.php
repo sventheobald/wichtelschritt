@@ -23,6 +23,7 @@
       <label for="q" class="sr">Produkte suchen</label>
       <input id="q" name="q" type="search" placeholder="Schuhe suchen" value="<?= e($q) ?>" maxlength="100">
     </form>
+    <a href="/warenkorb">Warenkorb (<?= array_sum($_SESSION['cart'] ?? []) ?>)</a>
     <?php /* Warenkorb und Anmelden folgen in den nächsten Bauabschnitten (UC06–UC08). */ ?>
   </div>
 </header>

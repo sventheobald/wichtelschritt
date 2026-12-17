@@ -42,9 +42,13 @@
     <p class="hinweis">Größe finden: Fuß im Stehen messen und 12 bis 17 mm Zugabe rechnen.</p>
     <?php endif; ?>
 
-    <?php /* Der Warenkorb (UC06) ist der nächste Bauabschnitt. */ ?>
-    <button class="btn btn--breit" type="button" disabled>In den Warenkorb</button>
-    <p class="klein">Der Warenkorb folgt im nächsten Bauabschnitt.</p>
+    <?php if ($selected): ?>
+<form method="post" action="/warenkorb/hinzufuegen">
+  <?= csrf_field() ?>
+  <input type="hidden" name="variant_id" value="<?= (int) $selected['id'] ?>">
+  <button class="btn btn--breit" type="submit">In den Warenkorb</button>
+</form>
+<?php endif; ?>
     <?php if ($selected): ?><p class="klein">Art.-Nr. <?= e($selected['sku']) ?></p><?php endif; ?>
   </div>
 </div>

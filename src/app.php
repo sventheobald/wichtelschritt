@@ -10,6 +10,7 @@
 require_once __DIR__ . '/helpers.php';
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/repository.php';
+require_once __DIR__ . '/cart.php';
 
 final class NotFound extends Exception {}
 
@@ -30,7 +31,7 @@ function handle_request(string $method, string $path, array $query = [], array $
         ['GET', '#^/kategorie/([a-z0-9-]+)$#',   'page_category'],
         ['GET', '#^/produkt/([a-z0-9-]+)$#',     'page_product'],
         ['GET', '#^/suche$#',                    'page_search'],
-        // Nächster Bauabschnitt: Warenkorb (UC06), z. B. ['POST', '#^/warenkorb/hinzufuegen$#', 'cart_add']
+        ['POST', '#^/warenkorb/hinzufuegen$#', 'cart_add'],
     ];
 
     try {

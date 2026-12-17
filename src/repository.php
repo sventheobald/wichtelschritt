@@ -158,6 +158,16 @@ function product_by_slug(string $slug): ?array
     )->fetch() ?: null;
 }
 
+/** Eine Variante mit dem Slug ihres Produkts, nur für aktive Produkte, sonst null. */
+function variant_by_id(int $id): ?array
+{
+    return query(
+        'SELECT v.id, v.size, v.stock, p.slug
+           FROM product_variants v JOIN products p ON p.id = v.product_id
+          WHERE v.id = ? AND p.is_active = 1',
+        [$id]
+    )->fetch() ?: null;
+}
 function variants(int $productId): array
 {
     return query('SELECT id, size, sku, stock FROM product_variants WHERE product_id = ? ORDER BY id', [$productId])
