@@ -32,6 +32,8 @@ function handle_request(string $method, string $path, array $query = [], array $
         ['GET', '#^/produkt/([a-z0-9-]+)$#',     'page_product'],
         ['GET', '#^/suche$#',                    'page_search'],
         ['POST', '#^/warenkorb/hinzufuegen$#', 'cart_add'],
+        ['POST', '#^/warenkorb/aendern$#',       'cart_update'],
+        ['GET', '#^/warenkorb$#', 'cart_show'],
     ];
 
     try {

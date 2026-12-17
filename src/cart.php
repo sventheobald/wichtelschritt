@@ -23,3 +23,59 @@ function cart_add(array $query, array $post): array
     $ziel = '/produkt/' . $variant['slug'] . '?groesse=' . rawurlencode($variant['size']);
     return [303, ['Location' => $ziel], ''];
 }
+
+
+function cart_show(array $query, array $post): string
+{
+    $cart = $_SESSION['cart'] ?? [];
+    $positionen = [];
+    $summe = 0;
+
+    $varianten = variants_by_ids(array_keys($cart));
+
+    foreach ($varianten as $v) {
+        $menge = $cart[$v['id']];
+        $gesamt = $menge * $v['price_cents'];
+        $positionen[] = [
+            'id'     => $v['id'],
+            'stock'  => $v['stock'],
+            'name'   => $v['name'],
+            'slug'   => $v['slug'],
+            'size'   => $v['size'],
+            'menge'  => $menge,
+            'gesamt' => $gesamt,
+        ];
+        $summe += $gesamt;
+    }
+
+    if ($summe === 0 || $summe >= config('free_shipping_from_cents')) {
+        $versand = 0;
+    } else {
+        $versand = config('shipping_cents');
+    }
+
+        return render('cart', ['positionen' => $positionen, 'summe' => $summe, 'versand' => $versand]);
+}
+
+
+function cart_update(array $query, array $post): array
+{
+    if (!csrf_valid($post)) {
+        return [400, [], 'Ungültige Anfrage'];
+    }
+
+    $variantId = (int) ($post['variant_id'] ?? 0);
+    $menge = max(0, (int) ($post['menge'] ?? 0));
+    $cart = $_SESSION['cart'] ?? [];
+
+    $variant = variant_by_id($variantId);
+
+    if ($menge === 0 || $variant === null) {
+        unset($cart[$variantId]);
+    } else {
+        $cart[$variantId] = min($menge, $variant['stock']);
+    }
+
+    $_SESSION['cart'] = $cart;
+    return [303, ['Location' => '/warenkorb'], ''];
+}

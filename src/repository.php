@@ -173,3 +173,17 @@ function variants(int $productId): array
     return query('SELECT id, size, sku, stock FROM product_variants WHERE product_id = ? ORDER BY id', [$productId])
         ->fetchAll();
 }
+
+/** Varianten mit Name, Slug und Preis ihres Produkts, nur aktive Produkte. */
+function variants_by_ids(array $ids): array
+{
+    if (!$ids) {
+        return [];
+    }
+    return query(
+        'SELECT v.id, v.size, v.stock, p.name, p.slug, p.price_cents
+           FROM product_variants v JOIN products p ON p.id = v.product_id
+          WHERE v.id IN (' . placeholders($ids) . ') AND p.is_active = 1',
+        $ids
+    )->fetchAll();
+}
