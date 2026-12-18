@@ -73,12 +73,13 @@ function seed_db(?string $file = null): void
     foreach ($data['products'] as $prod) {
         query(
             'INSERT INTO products (category_id, name, slug, brand, description, price_cents,
-                                   is_active, is_featured, content_qty, unit)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+                                   is_active, is_featured, content_qty, unit, image_path)
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
             [
                 $categoryIds[$prod['category']], $prod['name'], $prod['slug'], $data['brand'],
                 $prod['description'], $prod['price_cents'], (int) ($prod['active'] ?? true),
                 (int) ($prod['featured'] ?? false), $prod['content_qty'] ?? null, $prod['unit'] ?? null,
+                product_image_path($prod['sku']),
             ]
         );
         $productId = (int) $pdo->lastInsertId();
@@ -92,4 +93,10 @@ function seed_db(?string $file = null): void
         }
     }
     $pdo->commit();
+}
+
+/** Pfad zum Produktbild public/img/<Artikelnummer>.webp, falls es die Datei gibt. */
+function product_image_path(string $sku): ?string
+{
+    return is_file(__DIR__ . '/../public/img/' . $sku . '.webp') ? '/img/' . $sku . '.webp' : null;
 }

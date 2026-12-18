@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title><?= e($title) ?> – Wichtelschritt</title>
+  <link rel="icon" href="/img/logo.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
@@ -11,7 +12,7 @@
 <header class="kopf">
   <div class="wrap kopf__inner">
     <a class="logo" href="/">
-      <svg aria-hidden="true" width="28" height="28" viewBox="0 0 30 30"><ellipse cx="15" cy="19" rx="6.5" ry="9"/><circle cx="8" cy="7" r="2.2"/><circle cx="12.5" cy="4.5" r="2.2"/><circle cx="17.5" cy="4.5" r="2.2"/><circle cx="22" cy="7" r="2.2"/></svg>
+      <img src="/img/logo.svg" alt="" width="33" height="42">
       <span>Wichtelschritt</span>
     </a>
     <nav class="nav" aria-label="Hauptnavigation">

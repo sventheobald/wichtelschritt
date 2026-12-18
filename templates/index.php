@@ -9,7 +9,9 @@
       <a class="btn btn--rand" href="/kategorie/krabbelschuhe">Krabbelschuhe entdecken</a>
     </p>
   </div>
-  <div class="bild bild--gross bild--1" role="img" aria-label="Platzhalter für das Titelbild"></div>
+  <div class="bild bild--gross bild--1">
+    <img src="/img/WS-1001.webp" alt="Lauflernschuh Wichtel: blauer Lederschuh mit Wichtel-Motiv">
+  </div>
 </section>
 
 <section aria-labelledby="kat">

@@ -5,8 +5,10 @@ wie hilfreich das war und welche kritischen Punkte aufgefallen sind.
 Die Tabelle hält fest, was die KI beigetragen und was ich selbst entschieden habe.
 Die Spalte „Meine Bewertung“ und die Reflexion schreibe ich selbst.
 
-Werkzeug: Claude (Anthropic), im Chat und im Sprachgespräch, mit Websuche,
-Zugriff auf den Projektordner und einem gemeinsamen Konzept-Dokument.
+Werkzeuge: Claude (Anthropic), im Chat und im Sprachgespräch, mit Websuche,
+Zugriff auf den Projektordner und einem gemeinsamen Konzept-Dokument;
+ChatGPT für die Ausformulierung des diktierten Berichtstexts;
+GPT-6.3 Astra für Produktbilder und Logo.
 
 ## Verlauf
 
@@ -34,6 +36,8 @@ Zugriff auf den Projektordner und einem gemeinsamen Konzept-Dokument.
 | 18.12.2026 | Check-out und simulierte Zahlung (UC09, UC10) | Code von der KI erstellt: Kasse mit Gastbestellung, Bestellung in einer Transaktion mit Bestandsprüfung, simulierte PayPal-Zahlung, Bestätigungsseite, 7 Tests, CSS für Formulare | Umfang vorgegeben (Gastbestellung, PayPal als Simulation); Code geprüft, eingebaut und im Browser getestet | 35 von 35 Tests bestanden | |
 | 18.12.2026 | Admin-Bereich (UC11, UC12) | Großteil des Codes (Zugriffsschutz, Seiten, Vorlagen, Tests) und Erklärungen; Hinweis auf SQL-Injection in meinem ersten Entwurf von set_stock | Abfragen all_orders, mark_order_shipped und set_stock mit Hilfe selbst geschrieben; eingebaut und im Browser getestet | Im Browser getestet; 40 von 40 Tests bestanden | |
 | 18.12.2026 | Mobilansicht | Prüfung auf Handybreite, CSS von der KI: Tabellen als Karten, aufklappbarer Filter, scrollbare Admin-Tabellen | Entscheidung, was angepasst wird; Schuh-Grafiken erstelle ich selbst | Auf 390 px und Desktop geprüft; 40 von 40 Tests bestanden | |
+| 18.12.2026 | Größenberater (eigene Service-Idee) | Umrechnung in Pariser Stich erklärt, Einbindung in die Produktseite, Tests; Korrektur eines fehlenden endif | Idee und Zugabe von mir; Formel in recommended_size() selbst geschrieben; Merge mit --no-ff | Im Browser mit 120, 128 und 134 mm getestet; 43 von 43 Tests bestanden | |
+| 18.12.2026 | Produktbilder und Logo | Bilder und Logo (Wichtel-Silhouette, SVG) erzeugt mit GPT-6.3 Astra; Einbindung, Umwandlung der Bilder in WebP (11 MB auf 0,7 MB) und Favicon durch Claude | Bilder und Logo von mir mit GPT-6.3 Astra erstellen lassen, ausgewählt und nach Artikelnummer benannt; Entwurf der KI für das Logo verworfen | Alle 29 aktiven Artikel und die Kopfzeile im Browser geprüft; 43 von 43 Tests bestanden | |
 
 ## Was nicht auf Anhieb stimmte
 

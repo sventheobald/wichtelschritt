@@ -3,7 +3,9 @@
   <?php foreach ($products as $p): ?>
   <li class="karte">
     <a href="<?= e(url('/produkt/' . $p['slug'])) ?>">
-      <div class="bild bild--<?= $p['id'] % 4 ?>" aria-hidden="true"></div>
+      <div class="bild bild--<?= $p['id'] % 4 ?>" aria-hidden="true">
+        <?php if ($p['image_path']): ?><img src="<?= e($p['image_path']) ?>" alt="" loading="lazy"><?php endif; ?>
+      </div>
       <?php if ($p['is_featured']): ?><span class="badge">Angebot</span><?php elseif ($p['few_sizes']): ?><span class="badge badge--lila">Nur noch wenige Größen</span><?php endif; ?>
       <span class="karte__name"><?= e($p['name']) ?></span>
       <span class="klein"><?= e(size_range($p['sizes'])) ?></span>

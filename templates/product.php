@@ -7,7 +7,11 @@
 </nav>
 
 <div class="produkt">
-  <div class="bild bild--gross bild--<?= $product['id'] % 4 ?>" role="img" aria-label="Platzhalter für das Produktfoto"></div>
+  <div class="bild bild--gross bild--<?= $product['id'] % 4 ?>">
+    <?php if ($product['image_path']): ?>
+    <img src="<?= e($product['image_path']) ?>" alt="<?= e($product['name']) ?>">
+    <?php endif; ?>
+  </div>
   <div class="produkt__info">
     <?php if ($product['is_featured']): ?><span class="badge">Angebot</span><?php endif; ?>
     <h1><?= e($product['name']) ?></h1>
