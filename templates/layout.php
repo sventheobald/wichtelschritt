@@ -9,6 +9,13 @@
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt springen</a>
+<div class="vorteilsleiste">
+  <ul class="wrap">
+    <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/></svg>Kostenloser Versand ab <?= e(format_euro(config('free_shipping_from_cents'))) ?></li>
+    <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg>Lieferung in 2 bis 4 Werktagen</li>
+    <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 4h10l3 5-8 11L4 9z"/><path d="M4 9h16"/></svg>Größenberater nach Fußlänge</li>
+  </ul>
+</div>
 <header class="kopf">
   <div class="wrap kopf__inner">
     <a class="logo" href="/">

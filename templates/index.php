@@ -1,16 +1,17 @@
 <?php $title = 'Lauflernschuhe für kleine Füße'; ?>
 <section class="hero">
+  <img class="hero__bild" src="/img/hero-1536.webp"
+       srcset="/img/hero-768.webp 768w, /img/hero-1536.webp 1536w" sizes="(max-width: 760px) 100vw, 70vw"
+       width="1536" height="1024" fetchpriority="high"
+       alt="Lauflernschuh Wichtel und Sandale Fröschchen auf einer Strickdecke im Garten">
   <div class="hero__text">
-    <p class="kicker">Für die ersten Schritte</p>
+    <p class="kicker">Größen 17 bis 26</p>
     <h1>Kleine Schuhe für große erste Schritte</h1>
-    <p class="lead">Weiche Krabbelschuhe, flexible Lauflernschuhe und Sandalen für Kleinkinder in den Größen 17 bis 26.</p>
+    <p class="lead">Weiche Krabbelschuhe, flexible Lauflernschuhe und Sandalen für die ersten Abenteuer.</p>
     <p class="aktionen">
-      <a class="btn" href="/kategorie/lauflernschuhe">Lauflernschuhe ansehen</a>
-      <a class="btn btn--rand" href="/kategorie/krabbelschuhe">Krabbelschuhe entdecken</a>
+      <a class="btn" href="/kategorie/lauflernschuhe">Jetzt entdecken <span aria-hidden="true">›</span></a>
+      <a class="btn btn--rand btn--hell" href="/kategorie/krabbelschuhe">Krabbelschuhe</a>
     </p>
-  </div>
-  <div class="bild bild--gross bild--1">
-    <img src="/img/WS-1001.webp" alt="Lauflernschuh Wichtel: blauer Lederschuh mit Wichtel-Motiv">
   </div>
 </section>
 

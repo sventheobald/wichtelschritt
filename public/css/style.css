@@ -384,3 +384,46 @@ address { margin-bottom: 18px; font-style: normal; line-height: 1.6; }
   h2 { break-after: avoid; }
   @page { margin: 2cm; }
 }
+
+/* Vorteilsleiste über der Kopfzeile */
+.vorteilsleiste { background: var(--akzent); color: #FFFFFF; font-size: .85rem; font-weight: 600; }
+.vorteilsleiste ul { display: flex; justify-content: space-between; gap: 24px; margin: 0 auto; padding-top: 8px; padding-bottom: 8px; list-style: none; }
+.vorteilsleiste li { display: flex; align-items: center; gap: 8px; }
+.vorteilsleiste .icon { width: 20px; height: 20px; }
+
+/* Hero mit Stimmungsbild */
+.hero { position: relative; display: block; min-height: 440px; margin: 24px 0 8px; padding: 0; overflow: hidden; border-radius: 28px; background: var(--pfirsich); }
+.hero__bild { position: absolute; inset: 0 0 0 auto; width: 72%; height: 100%; object-fit: cover; object-position: 40% 60%;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 28%); mask-image: linear-gradient(to right, transparent 0, #000 28%); }
+.hero__text { position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: center; max-width: 470px; min-height: 440px; padding: 40px 0 40px 48px; }
+.hero h1 { margin: .2em 0 .3em; font-size: clamp(2rem, 4vw, 3.1rem); line-height: 1.08; }
+.hero .lead { margin: 0 0 22px; color: var(--text); }
+.hero .aktionen { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; }
+.btn--hell { background: rgba(255, 255, 255, .7); }
+
+@media (max-width: 760px) {
+  .vorteilsleiste ul { justify-content: center; }
+  .vorteilsleiste li:not(:first-child) { display: none; }
+  .hero { min-height: 0; }
+  .hero__bild { position: static; width: 100%; height: auto; aspect-ratio: 3 / 2; -webkit-mask-image: none; mask-image: none; }
+  .hero__text { min-height: 0; max-width: none; padding: 22px 22px 26px; }
+}
+@media (min-width: 761px) {
+  .hero__bild { width: 62%; -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22%); mask-image: linear-gradient(to right, transparent 0, #000 22%); }
+  .hero__text { max-width: 450px; }
+}
+.btn { gap: 6px; }
+/* Hero: Bild beginnt rechts vom Text und läuft rechts aus der Karte heraus.
+   So bleiben die blauen Schuhe ganz sichtbar, abgeschnitten wird der Rand rechts neben der Sandale. */
+@media (min-width: 761px) {
+  .hero__bild { inset: 0 auto 0 37%; width: 73%; object-position: left 60%;
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 7%); mask-image: linear-gradient(to right, transparent 0, #000 7%); }
+  .hero__text { max-width: 430px; }
+}
+@media (min-width: 761px) { .hero__bild { width: 68%; } }
+/* Tablet: zu schmal für Text neben dem Bild, deshalb wie auf dem Handy untereinander */
+@media (min-width: 761px) and (max-width: 1000px) {
+  .hero { min-height: 0; }
+  .hero__bild { position: static; width: 100%; height: auto; aspect-ratio: 3 / 2; -webkit-mask-image: none; mask-image: none; }
+  .hero__text { min-height: 0; max-width: none; padding: 26px 32px 30px; }
+}
