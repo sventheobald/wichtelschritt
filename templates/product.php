@@ -7,9 +7,23 @@
 </nav>
 
 <div class="produkt">
-  <div class="bild bild--gross bild--<?= $product['id'] % 4 ?>">
-    <?php if ($product['image_path']): ?>
-    <img src="<?= e($product['image_path']) ?>" alt="<?= e($product['name']) ?>">
+  <div class="galerie">
+    <div class="bild bild--gross bild--<?= $product['id'] % 4 ?>">
+      <?php if ($galerie): ?>
+      <img src="<?= e($galerie[$bild - 1]['src']) ?>" alt="<?= e($galerie[$bild - 1]['alt']) ?>">
+      <?php endif; ?>
+    </div>
+    <?php if (count($galerie) > 1): ?>
+    <ul class="galerie__liste" aria-label="Weitere Ansichten">
+      <?php foreach ($galerie as $i => $g): ?>
+      <li>
+        <a class="galerie__vorschau" href="<?= e(url('/produkt/' . $product['slug'], ['groesse' => $selected['size'] ?? null, 'bild' => $i + 1])) ?>"
+           data-bild="<?= e($g['src']) ?>" data-alt="<?= e($g['alt']) ?>"<?= $i + 1 === $bild ? ' aria-current="true"' : '' ?>>
+          <img src="<?= e($g['src']) ?>" alt="<?= e($g['alt']) ?>" width="96" height="72" loading="lazy">
+        </a>
+      </li>
+      <?php endforeach; ?>
+    </ul>
     <?php endif; ?>
   </div>
   <div class="produkt__info">
@@ -64,7 +78,7 @@
     <?php endif; ?>
     <?php endif; ?>
     <?php if ($selected): ?>
-<form method="post" action="/warenkorb/hinzufuegen">
+<form method="post" action="/warenkorb/hinzufuegen" data-warenkorb>
   <?= csrf_field() ?>
   <input type="hidden" name="variant_id" value="<?= (int) $selected['id'] ?>">
   <button class="btn btn--breit" type="submit">In den Warenkorb</button>

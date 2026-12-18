@@ -181,7 +181,7 @@ function variants_by_ids(array $ids): array
         return [];
     }
     return query(
-        'SELECT v.id, v.size, v.stock, p.name, p.slug, p.price_cents
+        'SELECT v.id, v.size, v.stock, p.name, p.slug, p.price_cents, p.old_price_cents, p.image_path
            FROM product_variants v JOIN products p ON p.id = v.product_id
           WHERE v.id IN (' . placeholders($ids) . ') AND p.is_active = 1',
         $ids

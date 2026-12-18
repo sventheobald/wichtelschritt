@@ -26,16 +26,22 @@
       <input id="q" name="q" type="search" placeholder="Schuhe suchen" value="<?= e($q) ?>" maxlength="100">
     </form>
     <div class="kopf__konto">
-    <?php if (is_admin()): ?><a href="/admin">Admin</a><?php endif; ?>  
-    <a href="/warenkorb">Warenkorb (<?= array_sum($_SESSION['cart'] ?? []) ?>)</a>
+      <?php if (is_admin()): ?>
+        <a class="kopf__knopf" href="/admin"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/></svg><span>Admin</span></a>
+      <?php endif; ?>
       <?php if (isset($_SESSION['user_id'])): ?>
         <form method="post" action="/abmelden">
           <?= csrf_field() ?>
-          <button class="btn btn--rand" type="submit">Abmelden</button>
+          <button class="kopf__knopf" type="submit"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>Abmelden</span></button>
         </form>
       <?php else: ?>
-        <a href="/anmelden">Anmelden</a>
+        <a class="kopf__knopf" href="/anmelden"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg><span>Anmelden</span></a>
       <?php endif; ?>
+      <?php $anzahl = array_sum($_SESSION['cart'] ?? []); ?>
+      <a class="kopf__knopf warenkorb" href="/warenkorb" aria-label="Warenkorb, <?= $anzahl ?> Artikel">
+        <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 8h14l-1 13H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>Warenkorb</span>
+        <span class="warenkorb__zahl"<?= $anzahl === 0 ? ' hidden' : '' ?>><?= $anzahl ?></span>
+      </a>
     </div>
   </div>
 </header>
@@ -48,5 +54,7 @@
     <nav aria-label="Rechtliches"><a href="#">Impressum</a> <a href="#">Datenschutz</a> <a href="#">Widerrufsbelehrung</a></nav>
   </div>
 </footer>
+<div class="meldung" role="status" aria-live="polite" hidden></div>
+<script src="/js/warenkorb.js" defer></script>
 </body>
 </html>

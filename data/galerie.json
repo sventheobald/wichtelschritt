@@ -1,0 +1,756 @@
+{
+  "WS-0101": [
+    {
+      "bild": "/img/WS-0101_2.webp",
+      "ansicht": "Seitenansicht"
+    },
+    {
+      "bild": "/img/WS-0101_3.webp",
+      "ansicht": "Draufsicht"
+    },
+    {
+      "bild": "/img/WS-0101_4.webp",
+      "ansicht": "Nahaufnahme Gesamtprodukt"
+    },
+    {
+      "bild": "/img/WS-0101_5.webp",
+      "ansicht": "Obermaterial, oberer Bereich"
+    },
+    {
+      "bild": "/img/WS-0101_6.webp",
+      "ansicht": "Vorderer Bereich, Motiv"
+    },
+    {
+      "bild": "/img/WS-0101_7.webp",
+      "ansicht": "Unterer Bereich, Sohlenrand"
+    }
+  ],
+  "WS-0102": [
+    {
+      "bild": "/img/WS-0102_2.webp",
+      "ansicht": "Seitenansicht"
+    },
+    {
+      "bild": "/img/WS-0102_3.webp",
+      "ansicht": "Draufsicht"
+    },
+    {
+      "bild": "/img/WS-0102_4.webp",
+      "ansicht": "Nahaufnahme Gesamtprodukt"
+    },
+    {
+      "bild": "/img/WS-0102_5.webp",
+      "ansicht": "Obermaterial, oberer Bereich"
+    },
+    {
+      "bild": "/img/WS-0102_6.webp",
+      "ansicht": "Vorderer Bereich, Motiv"
+    },
+    {
+      "bild": "/img/WS-0102_7.webp",
+      "ansicht": "Unterer Bereich, Sohlenrand"
+    }
+  ],
+  "WS-0103": [
+    {
+      "bild": "/img/WS-0103_2.webp",
+      "ansicht": "Seitenansicht"
+    },
+    {
+      "bild": "/img/WS-0103_3.webp",
+      "ansicht": "Draufsicht"
+    },
+    {
+      "bild": "/img/WS-0103_4.webp",
+      "ansicht": "Nahaufnahme Gesamtprodukt"
+    },
+    {
+      "bild": "/img/WS-0103_5.webp",
+      "ansicht": "Obermaterial, oberer Bereich"
+    },
+    {
+      "bild": "/img/WS-0103_6.webp",
+      "ansicht": "Vorderer Bereich, Motiv"
+    },
+    {
+      "bild": "/img/WS-0103_7.webp",
+      "ansicht": "Unterer Bereich, Sohlenrand"
+    }
+  ],
+  "WS-0104": [
+    {
+      "bild": "/img/WS-0104_2.webp",
+      "ansicht": "Seitenansicht"
+    },
+    {
+      "bild": "/img/WS-0104_3.webp",
+      "ansicht": "Draufsicht"
+    },
+    {
+      "bild": "/img/WS-0104_4.webp",
+      "ansicht": "Nahaufnahme Gesamtprodukt"
+    },
+    {
+      "bild": "/img/WS-0104_5.webp",
+      "ansicht": "Obermaterial, oberer Bereich"
+    },
+    {
+      "bild": "/img/WS-0104_6.webp",
+      "ansicht": "Vorderer Bereich, Motiv"
+    },
+    {
+      "bild": "/img/WS-0104_7.webp",
+      "ansicht": "Unterer Bereich, Sohlenrand"
+    }
+  ],
+  "WS-0105": [
+    {
+      "bild": "/img/WS-0105_2.webp",
+      "ansicht": "Draufsicht"
+    },
+    {
+      "bild": "/img/WS-0105_3.webp",
+      "ansicht": "Nahaufnahme Gesamtprodukt"
+    },
+    {
+      "bild": "/img/WS-0105_4.webp",
+      "ansicht": "Obermaterial, oberer Bereich"
+    },
+    {
+      "bild": "/img/WS-0105_5.webp",
+      "ansicht": "Vorderer Bereich, Motiv"
+    },
+    {
+      "bild": "/img/WS-0105_6.webp",
+      "ansicht": "Unterer Bereich, Sohlenrand"
+    },
+    {
+      "bild": "/img/WS-0105_7.webp",
+      "ansicht": "Linker Produktbereich"
+    }
+  ],
+  "WS-1001": [
+    {
+      "bild": "/img/WS-1001_2.webp",
+      "ansicht": "Seitenansicht"
+    },
+    {
+      "bild": "/img/WS-1001_3.webp",
+      "ansicht": "Nahaufnahme Gesamtprodukt"
+    },
+    {
+      "bild": "/img/WS-1001_4.webp",
+      "ansicht": "Obermaterial, oberer Bereich"
+    },
+    {
+      "bild": "/img/WS-1001_5.webp",
+      "ansicht": "Vorderer Bereich, Motiv"
+    },
+    {
+      "bild": "/img/WS-1001_6.webp",
+      "ansicht": "Unterer Bereich, Sohlenrand"
+    },
+    {
+      "bild": "/img/WS-1001_7.webp",
+      "ansicht": "Linker Produktbereich"
+    }
+  ],
+  "WS-1002": [
+    {
+      "bild": "/img/WS-1002_2.webp",
+      "ansicht": "Seitenansicht"
+    },
+    {
+      "bild": "/img/WS-1002_3.webp",
+      "ansicht": "Nahaufnahme Gesamtprodukt"
+    },
+    {
+      "bild": "/img/WS-1002_4.webp",
+      "ansicht": "Obermaterial, oberer Bereich"
+    },
+    {
+      "bild": "/img/WS-1002_5.webp",
+      "ansicht": "Vorderer Bereich, Motiv"
+    },
+    {
+      "bild": "/img/WS-1002_6.webp",
+      "ansicht": "Unterer Bereich, Sohlenrand"
+    },
+    {
+      "bild": "/img/WS-1002_7.webp",
+      "ansicht": "Linker Produktbereich"
+    }
+  ],
+  "WS-1003": [
+    {
+      "bild": "/img/WS-1003_2.webp",
+      "ansicht": "Nahaufnahme Gesamtprodukt"
+    },
+    {
+      "bild": "/img/WS-1003_3.webp",
+      "ansicht": "Obermaterial, oberer Bereich"
+    },
+    {
+      "bild": "/img/WS-1003_4.webp",
+      "ansicht": "Vorderer Bereich, Motiv"
+    },
+    {
+      "bild": "/img/WS-1003_5.webp",
+      "ansicht": "Unterer Bereich, Sohlenrand"
+    },
+    {
+      "bild": "/img/WS-1003_6.webp",
+      "ansicht": "Linker Produktbereich"
+    },
+    {
+      "bild": "/img/WS-1003_7.webp",
+      "ansicht": "Rechter Produktbereich"
+    }
+  ],
+  "WS-1004": [
+    {
+      "bild": "/img/WS-1004_2.webp",
+      "ansicht": "Seitenansicht"
+    },
+    {
+      "bild": "/img/WS-1004_3.webp",
+      "ansicht": "Draufsicht"
+    },
+    {
+      "bild": "/img/WS-1004_4.webp",
+      "ansicht": "Nahaufnahme Gesamtprodukt"
+    },
+    {
+      "bild": "/img/WS-1004_5.webp",
+      "ansicht": "Obermaterial, oberer Bereich"
+    },
+    {
+      "bild": "/img/WS-1004_6.webp",
+      "ansicht": "Vorderer Bereich, Motiv"
+    },
+    {
+      "bild": "/img/WS-1004_7.webp",
+      "ansicht": "Unterer Bereich, Sohlenrand"
+    }
+  ],
+  "WS-1101": [
+    {
+      "bild": "/img/WS-1101_2.webp",
+      "ansicht": "Seitenansicht"
+    },
+    {
+      "bild": "/img/WS-1101_3.webp",
+      "ansicht": "Nahaufnahme Gesamtprodukt"
+    },
+    {
+      "bild": "/img/WS-1101_4.webp",
+      "ansicht": "Obermaterial, oberer Bereich"
+    },
+    {
+      "bild": "/img/WS-1101_5.webp",
+      "ansicht": "Vorderer Bereich, Motiv"
+    },
+    {
+      "bild": "/img/WS-1101_6.webp",
+      "ansicht": "Unterer Bereich, Sohlenrand"
+    },
+    {
+      "bild": "/img/WS-1101_7.webp",
+      "ansicht": "Linker Produktbereich"
+    }
+  ],
+  "WS-1102": [
+    {
+      "bild": "/img/WS-1102_2.webp",
+      "ansicht": "Seitenansicht"
+    },
+    {
+      "bild": "/img/WS-1102_3.webp",
+      "ansicht": "Nahaufnahme Gesamtprodukt"
+    },
+    {
+      "bild": "/img/WS-1102_4.webp",
+      "ansicht": "Obermaterial, oberer Bereich"
+    },
+    {
+      "bild": "/img/WS-1102_5.webp",
+      "ansicht": "Vorderer Bereich, Motiv"
+    },
+    {
+      "bild": "/img/WS-1102_6.webp",
+      "ansicht": "Unterer Bereich, Sohlenrand"
+    },
+    {
+      "bild": "/img/WS-1102_7.webp",
+      "ansicht": "Linker Produktbereich"
+    }
+  ],
+  "WS-1103": [
+    {
+      "bild": "/img/WS-1103_2.webp",
+      "ansicht": "Seitenansicht"
+    },
+    {
+      "bild": "/img/WS-1103_3.webp",
+      "ansicht": "Nahaufnahme Gesamtprodukt"
+    },
+    {
+      "bild": "/img/WS-1103_4.webp",
+      "ansicht": "Obermaterial, oberer Bereich"
+    },
+    {
+      "bild": "/img/WS-1103_5.webp",
+      "ansicht": "Vorderer Bereich, Motiv"
+    },
+    {
+      "bild": "/img/WS-1103_6.webp",
+      "ansicht": "Unterer Bereich, Sohlenrand"
+    },
+    {
+      "bild": "/img/WS-1103_7.webp",
+      "ansicht": "Linker Produktbereich"
+    }
+  ],
+  "WS-1201": [
+    {
+      "bild": "/img/WS-1201_2.webp",
+      "ansicht": "Seitenansicht"
+    },
+    {
+      "bild": "/img/WS-1201_3.webp",
+      "ansicht": "Nahaufnahme Gesamtprodukt"
+    },
+    {
+      "bild": "/img/WS-1201_4.webp",
+      "ansicht": "Obermaterial, oberer Bereich"
+    },
+    {
+      "bild": "/img/WS-1201_5.webp",
+      "ansicht": "Vorderer Bereich, Motiv"
+    },
+    {
+      "bild": "/img/WS-1201_6.webp",
+      "ansicht": "Unterer Bereich, Sohlenrand"
+    },
+    {
+      "bild": "/img/WS-1201_7.webp",
+      "ansicht": "Linker Produktbereich"
+    }
+  ],
+  "WS-1202": [
+    {
+      "bild": "/img/WS-1202_2.webp",
+      "ansicht": "Seitenansicht"
+    },
+    {
+      "bild": "/img/WS-1202_3.webp",
+      "ansicht": "Draufsicht"
+    },
+    {
+      "bild": "/img/WS-1202_4.webp",
+      "ansicht": "Nahaufnahme Gesamtprodukt"
+    },
+    {
+      "bild": "/img/WS-1202_5.webp",
+      "ansicht": "Obermaterial, oberer Bereich"
+    },
+    {
+      "bild": "/img/WS-1202_6.webp",
+      "ansicht": "Vorderer Bereich, Motiv"
+    },
+    {
+      "bild": "/img/WS-1202_7.webp",
+      "ansicht": "Unterer Bereich, Sohlenrand"
+    }
+  ],
+  "WS-2001": [
+    {
+      "bild": "/img/WS-2001_2.webp",
+      "ansicht": "Seitenansicht"
+    },
+    {
+      "bild": "/img/WS-2001_3.webp",
+      "ansicht": "Draufsicht"
+    },
+    {
+      "bild": "/img/WS-2001_4.webp",
+      "ansicht": "Nahaufnahme Gesamtprodukt"
+    },
+    {
+      "bild": "/img/WS-2001_5.webp",
+      "ansicht": "Obermaterial, oberer Bereich"
+    },
+    {
+      "bild": "/img/WS-2001_6.webp",
+      "ansicht": "Vorderer Bereich, Motiv"
+    },
+    {
+      "bild": "/img/WS-2001_7.webp",
+      "ansicht": "Unterer Bereich, Sohlenrand"
+    }
+  ],
+  "WS-2002": [
+    {
+      "bild": "/img/WS-2002_2.webp",
+      "ansicht": "Seitenansicht"
+    },
+    {
+      "bild": "/img/WS-2002_3.webp",
+      "ansicht": "Draufsicht"
+    },
+    {
+      "bild": "/img/WS-2002_4.webp",
+      "ansicht": "Nahaufnahme Gesamtprodukt"
+    },
+    {
+      "bild": "/img/WS-2002_5.webp",
+      "ansicht": "Obermaterial, oberer Bereich"
+    },
+    {
+      "bild": "/img/WS-2002_6.webp",
+      "ansicht": "Vorderer Bereich, Motiv"
+    },
+    {
+      "bild": "/img/WS-2002_7.webp",
+      "ansicht": "Unterer Bereich, Sohlenrand"
+    }
+  ],
+  "WS-2003": [
+    {
+      "bild": "/img/WS-2003_2.webp",
+      "ansicht": "Seitenansicht"
+    },
+    {
+      "bild": "/img/WS-2003_3.webp",
+      "ansicht": "Draufsicht"
+    },
+    {
+      "bild": "/img/WS-2003_4.webp",
+      "ansicht": "Nahaufnahme Gesamtprodukt"
+    },
+    {
+      "bild": "/img/WS-2003_5.webp",
+      "ansicht": "Obermaterial, oberer Bereich"
+    },
+    {
+      "bild": "/img/WS-2003_6.webp",
+      "ansicht": "Vorderer Bereich, Motiv"
+    },
+    {
+      "bild": "/img/WS-2003_7.webp",
+      "ansicht": "Unterer Bereich, Sohlenrand"
+    }
+  ],
+  "WS-2004": [
+    {
+      "bild": "/img/WS-2004_2.webp",
+      "ansicht": "Draufsicht"
+    },
+    {
+      "bild": "/img/WS-2004_3.webp",
+      "ansicht": "Nahaufnahme Gesamtprodukt"
+    },
+    {
+      "bild": "/img/WS-2004_4.webp",
+      "ansicht": "Obermaterial, oberer Bereich"
+    },
+    {
+      "bild": "/img/WS-2004_5.webp",
+      "ansicht": "Vorderer Bereich, Motiv"
+    },
+    {
+      "bild": "/img/WS-2004_6.webp",
+      "ansicht": "Unterer Bereich, Sohlenrand"
+    },
+    {
+      "bild": "/img/WS-2004_7.webp",
+      "ansicht": "Linker Produktbereich"
+    }
+  ],
+  "WS-2005": [
+    {
+      "bild": "/img/WS-2005_2.webp",
+      "ansicht": "Seitenansicht"
+    },
+    {
+      "bild": "/img/WS-2005_3.webp",
+      "ansicht": "Nahaufnahme Gesamtprodukt"
+    },
+    {
+      "bild": "/img/WS-2005_4.webp",
+      "ansicht": "Obermaterial, oberer Bereich"
+    },
+    {
+      "bild": "/img/WS-2005_5.webp",
+      "ansicht": "Vorderer Bereich, Motiv"
+    },
+    {
+      "bild": "/img/WS-2005_6.webp",
+      "ansicht": "Unterer Bereich, Sohlenrand"
+    },
+    {
+      "bild": "/img/WS-2005_7.webp",
+      "ansicht": "Linker Produktbereich"
+    }
+  ],
+  "WS-2006": [
+    {
+      "bild": "/img/WS-2006_2.webp",
+      "ansicht": "Nahaufnahme Gesamtprodukt"
+    },
+    {
+      "bild": "/img/WS-2006_3.webp",
+      "ansicht": "Obermaterial, oberer Bereich"
+    },
+    {
+      "bild": "/img/WS-2006_4.webp",
+      "ansicht": "Vorderer Bereich, Motiv"
+    },
+    {
+      "bild": "/img/WS-2006_5.webp",
+      "ansicht": "Unterer Bereich, Sohlenrand"
+    },
+    {
+      "bild": "/img/WS-2006_6.webp",
+      "ansicht": "Linker Produktbereich"
+    },
+    {
+      "bild": "/img/WS-2006_7.webp",
+      "ansicht": "Rechter Produktbereich"
+    }
+  ],
+  "WS-3002": [
+    {
+      "bild": "/img/WS-3002_2.webp",
+      "ansicht": "Seitenansicht"
+    },
+    {
+      "bild": "/img/WS-3002_3.webp",
+      "ansicht": "Draufsicht"
+    },
+    {
+      "bild": "/img/WS-3002_4.webp",
+      "ansicht": "Nahaufnahme Gesamtprodukt"
+    },
+    {
+      "bild": "/img/WS-3002_5.webp",
+      "ansicht": "Obermaterial, oberer Bereich"
+    },
+    {
+      "bild": "/img/WS-3002_6.webp",
+      "ansicht": "Vorderer Bereich, Motiv"
+    },
+    {
+      "bild": "/img/WS-3002_7.webp",
+      "ansicht": "Unterer Bereich, Sohlenrand"
+    }
+  ],
+  "WS-3003": [
+    {
+      "bild": "/img/WS-3003_2.webp",
+      "ansicht": "Seitenansicht"
+    },
+    {
+      "bild": "/img/WS-3003_3.webp",
+      "ansicht": "Draufsicht"
+    },
+    {
+      "bild": "/img/WS-3003_4.webp",
+      "ansicht": "Nahaufnahme Gesamtprodukt"
+    },
+    {
+      "bild": "/img/WS-3003_5.webp",
+      "ansicht": "Obermaterial, oberer Bereich"
+    },
+    {
+      "bild": "/img/WS-3003_6.webp",
+      "ansicht": "Vorderer Bereich, Motiv"
+    },
+    {
+      "bild": "/img/WS-3003_7.webp",
+      "ansicht": "Unterer Bereich, Sohlenrand"
+    }
+  ],
+  "WS-3004": [
+    {
+      "bild": "/img/WS-3004_2.webp",
+      "ansicht": "Seitenansicht"
+    },
+    {
+      "bild": "/img/WS-3004_3.webp",
+      "ansicht": "Draufsicht"
+    },
+    {
+      "bild": "/img/WS-3004_4.webp",
+      "ansicht": "Nahaufnahme Gesamtprodukt"
+    },
+    {
+      "bild": "/img/WS-3004_5.webp",
+      "ansicht": "Obermaterial, oberer Bereich"
+    },
+    {
+      "bild": "/img/WS-3004_6.webp",
+      "ansicht": "Vorderer Bereich, Motiv"
+    },
+    {
+      "bild": "/img/WS-3004_7.webp",
+      "ansicht": "Unterer Bereich, Sohlenrand"
+    }
+  ],
+  "WS-3005": [
+    {
+      "bild": "/img/WS-3005_2.webp",
+      "ansicht": "Nahaufnahme Gesamtprodukt"
+    },
+    {
+      "bild": "/img/WS-3005_3.webp",
+      "ansicht": "Obermaterial, oberer Bereich"
+    },
+    {
+      "bild": "/img/WS-3005_4.webp",
+      "ansicht": "Vorderer Bereich, Motiv"
+    },
+    {
+      "bild": "/img/WS-3005_5.webp",
+      "ansicht": "Unterer Bereich, Sohlenrand"
+    },
+    {
+      "bild": "/img/WS-3005_6.webp",
+      "ansicht": "Linker Produktbereich"
+    },
+    {
+      "bild": "/img/WS-3005_7.webp",
+      "ansicht": "Rechter Produktbereich"
+    }
+  ],
+  "WS-4001": [
+    {
+      "bild": "/img/WS-4001_2.webp",
+      "ansicht": "Nahaufnahme Gesamtprodukt"
+    },
+    {
+      "bild": "/img/WS-4001_3.webp",
+      "ansicht": "Oberer Produktbereich"
+    },
+    {
+      "bild": "/img/WS-4001_4.webp",
+      "ansicht": "Unterer Produktbereich"
+    },
+    {
+      "bild": "/img/WS-4001_5.webp",
+      "ansicht": "Detail Mitte"
+    },
+    {
+      "bild": "/img/WS-4001_6.webp",
+      "ansicht": "Detail links"
+    },
+    {
+      "bild": "/img/WS-4001_7.webp",
+      "ansicht": "Detail rechts"
+    }
+  ],
+  "WS-4002": [
+    {
+      "bild": "/img/WS-4002_2.webp",
+      "ansicht": "Nahaufnahme Gesamtprodukt"
+    },
+    {
+      "bild": "/img/WS-4002_3.webp",
+      "ansicht": "Oberer Produktbereich"
+    },
+    {
+      "bild": "/img/WS-4002_4.webp",
+      "ansicht": "Unterer Produktbereich"
+    },
+    {
+      "bild": "/img/WS-4002_5.webp",
+      "ansicht": "Detail Mitte"
+    },
+    {
+      "bild": "/img/WS-4002_6.webp",
+      "ansicht": "Detail links"
+    },
+    {
+      "bild": "/img/WS-4002_7.webp",
+      "ansicht": "Detail rechts"
+    }
+  ],
+  "WS-4003": [
+    {
+      "bild": "/img/WS-4003_2.webp",
+      "ansicht": "Nahaufnahme Gesamtprodukt"
+    },
+    {
+      "bild": "/img/WS-4003_3.webp",
+      "ansicht": "Oberer Produktbereich"
+    },
+    {
+      "bild": "/img/WS-4003_4.webp",
+      "ansicht": "Unterer Produktbereich"
+    },
+    {
+      "bild": "/img/WS-4003_5.webp",
+      "ansicht": "Detail Mitte"
+    },
+    {
+      "bild": "/img/WS-4003_6.webp",
+      "ansicht": "Detail links"
+    },
+    {
+      "bild": "/img/WS-4003_7.webp",
+      "ansicht": "Detail rechts"
+    }
+  ],
+  "WS-4004": [
+    {
+      "bild": "/img/WS-4004_2.webp",
+      "ansicht": "Nahaufnahme Gesamtprodukt"
+    },
+    {
+      "bild": "/img/WS-4004_3.webp",
+      "ansicht": "Oberer Produktbereich"
+    },
+    {
+      "bild": "/img/WS-4004_4.webp",
+      "ansicht": "Unterer Produktbereich"
+    },
+    {
+      "bild": "/img/WS-4004_5.webp",
+      "ansicht": "Detail Mitte"
+    },
+    {
+      "bild": "/img/WS-4004_6.webp",
+      "ansicht": "Detail links"
+    },
+    {
+      "bild": "/img/WS-4004_7.webp",
+      "ansicht": "Detail rechts"
+    }
+  ],
+  "WS-4005": [
+    {
+      "bild": "/img/WS-4005_2.webp",
+      "ansicht": "Nahaufnahme Gesamtprodukt"
+    },
+    {
+      "bild": "/img/WS-4005_3.webp",
+      "ansicht": "Oberer Produktbereich"
+    },
+    {
+      "bild": "/img/WS-4005_4.webp",
+      "ansicht": "Unterer Produktbereich"
+    },
+    {
+      "bild": "/img/WS-4005_5.webp",
+      "ansicht": "Detail Mitte"
+    },
+    {
+      "bild": "/img/WS-4005_6.webp",
+      "ansicht": "Detail links"
+    },
+    {
+      "bild": "/img/WS-4005_7.webp",
+      "ansicht": "Detail rechts"
+    }
+  ]
+}

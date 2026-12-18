@@ -188,6 +188,16 @@ function test_groessenbereich(): void
     check(size_range(['Einheitsgröße']) === 'Einheitsgröße');
 }
 
+function test_produktseite_zeigt_galerie(): void
+{
+    $html = get('/produkt/krabbelschuh-igelchen')['html'];
+    contains('galerie__vorschau', $html);
+    contains('/img/WS-0101_2.webp', $html);
+    // ?bild=3 zeigt das dritte Bild groß, eine ungültige Nummer fällt auf Bild 1 zurück
+    contains('<img src="/img/WS-0101_3.webp"', get('/produkt/krabbelschuh-igelchen', ['bild' => '3'])['html']);
+    contains('<img src="/img/WS-0101.webp"', get('/produkt/krabbelschuh-igelchen', ['bild' => '99'])['html']);
+}
+
 // --- Warenkorb ------------------------------------------------------------
 
 function test_warenkorb_menge_bleibt_beim_bestand(): void

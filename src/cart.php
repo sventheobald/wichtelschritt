@@ -47,6 +47,8 @@ function cart_summary(): array
             'slug'   => $v['slug'],
             'size'   => $v['size'],
             'price'  => $v['price_cents'],
+            'alt'    => $v['old_price_cents'],
+            'bild'   => $v['image_path'],
             'menge'  => $menge,
             'gesamt' => $gesamt,
         ];
@@ -59,7 +61,12 @@ function cart_summary(): array
         $versand = config('shipping_cents');
     }
 
-    return ['positionen' => $positionen, 'summe' => $summe, 'versand' => $versand];
+    // Wie viel fehlt noch bis zum kostenlosen Versand? (für den Fortschrittsbalken)
+    $grenze = config('free_shipping_from_cents');
+    $fehlt = $summe > 0 ? max(0, $grenze - $summe) : $grenze;
+
+    return ['positionen' => $positionen, 'summe' => $summe, 'versand' => $versand,
+            'fehlt' => $fehlt, 'grenze' => $grenze];
 }
 
 function cart_show(array $query, array $post): string

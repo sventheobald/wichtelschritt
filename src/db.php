@@ -97,6 +97,29 @@ function seed_db(?string $file = null): void
 }
 
 /** Pfad zum Produktbild public/img/<Artikelnummer>.webp, falls es die Datei gibt. */
+/**
+ * Alle Bilder eines Artikels: zuerst das Hauptbild, dann die Galerie aus data/galerie.json.
+ * Jeder Eintrag hat 'src' und 'alt'. Fehlende Dateien werden übersprungen.
+ */
+function product_gallery(array $product): array
+{
+    static $galerie = null;
+    $galerie ??= json_decode((string) @file_get_contents(__DIR__ . '/../data/galerie.json'), true) ?: [];
+
+    $bilder = [];
+    if ($product['image_path']) {
+        $bilder[] = ['src' => $product['image_path'], 'alt' => $product['name']];
+    }
+    // Die Artikelnummer steckt im Dateinamen des Hauptbilds (WS-0101.webp)
+    $sku = $product['image_path'] ? basename($product['image_path'], '.webp') : '';
+    foreach ($galerie[$sku] ?? [] as $eintrag) {
+        if (is_file(__DIR__ . '/../public' . $eintrag['bild'])) {
+            $bilder[] = ['src' => $eintrag['bild'], 'alt' => $product['name'] . ', ' . $eintrag['ansicht']];
+        }
+    }
+    return $bilder;
+}
+
 function product_image_path(string $sku): ?string
 {
     return is_file(__DIR__ . '/../public/img/' . $sku . '.webp') ? '/img/' . $sku . '.webp' : null;

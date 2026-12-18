@@ -168,9 +168,17 @@ function page_product(array $query, array $post, string $slug): string
         }
     }
 
+    // Galerie: ?bild=2 zeigt das zweite Bild groß (auch ohne JavaScript)
+    $galerie = product_gallery($product);
+    $bild = (int) ($query['bild'] ?? 1);
+    if ($bild < 1 || $bild > count($galerie)) {
+        $bild = 1;
+    }
+
     $category = category_by_id($product['category_id']);
     $parent = $category['parent_id'] ? category_by_id($category['parent_id']) : null;
     return render('product', [
+        'galerie' => $galerie, 'bild' => $bild,
         'product' => $product, 'variants' => $variants, 'selected' => $selected,
         'fuss' => $fuss, 'empfehlung' => $empfehlung,
         'category' => $category, 'parent' => $parent,
