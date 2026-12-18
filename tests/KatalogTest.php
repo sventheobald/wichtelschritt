@@ -259,11 +259,52 @@ function bestellen(string $sku = 'WS-1001-23', int $menge = 1, array $aenderunge
 {
     $id = variant_id($sku);
     post('/warenkorb/hinzufuegen', ['csrf_token' => csrf_token(), 'variant_id' => $id, 'menge' => $menge]);
+    $r = adresse_eingeben($aenderungen);
+    if (($r['headers']['Location'] ?? '') !== '/kasse/zahlung') {
+        return $r;   // Adresse fehlerhaft: Formular kommt zurück
+    }
+    return post('/kasse/zahlung', $aenderungen + ['csrf_token' => csrf_token(), 'zahlart' => 'paypal', 'agb' => '1']);
+}
+
+/** Schritt 2 der Kasse: Adresse abschicken. */
+function adresse_eingeben(array $aenderungen = []): array
+{
     return post('/kasse', $aenderungen + [
         'csrf_token' => csrf_token(), 'email' => 'gast@example.org', 'name' => 'Erika Muster',
-        'street' => 'Musterweg 1', 'zip' => '12345', 'city' => 'Musterstadt', 'agb' => '1',
-        'zahlart' => 'paypal',
+        'street' => 'Musterweg 1', 'zip' => '12345', 'city' => 'Musterstadt',
     ]);
+}
+
+function test_warenkorb_empfiehlt_zubehoer_ohne_kaufdaten(): void
+{
+    post('/warenkorb/hinzufuegen', ['csrf_token' => csrf_token(), 'variant_id' => variant_id('WS-1001-23')]);
+    $html = get('/warenkorb')['html'];
+    contains('Passt dazu', $html);
+    check(!str_contains($html, 'Kunden kauften auch'), 'Ohne Bestellungen darf das nicht behauptet werden');
+    contains('Lederpflege sanft', $html);
+}
+
+function test_warenkorb_zeigt_kunden_kauften_auch_aus_bezahlten_bestellungen(): void
+{
+    // Eine bezahlte Bestellung mit Schuh und Socken
+    post('/warenkorb/hinzufuegen', ['csrf_token' => csrf_token(), 'variant_id' => variant_id('WS-4003-01')]);
+    $orderId = (int) substr(bestellen('WS-1001-23')['headers']['Location'], strlen('/zahlung/'));
+    post('/zahlung/' . $orderId, ['csrf_token' => csrf_token(), 'aktion' => 'bezahlen']);
+
+    post('/warenkorb/hinzufuegen', ['csrf_token' => csrf_token(), 'variant_id' => variant_id('WS-1001-21')]);
+    $html = get('/warenkorb')['html'];
+    contains('Kunden kauften auch', $html);
+    contains('Stoppersocken', $html);
+}
+
+function test_hinzufuegen_aus_empfehlung_fuehrt_zurueck_zum_warenkorb(): void
+{
+    $r = post('/warenkorb/hinzufuegen', ['csrf_token' => csrf_token(), 'variant_id' => variant_id('WS-4002-01'),
+                                         'zurueck' => 'warenkorb']);
+    check($r['headers']['Location'] === '/warenkorb');
+    $r = post('/warenkorb/hinzufuegen', ['csrf_token' => csrf_token(), 'variant_id' => variant_id('WS-4002-01'),
+                                         'zurueck' => 'https://boese.example']);
+    check(str_starts_with($r['headers']['Location'], '/produkt/'), 'Fremde Ziele werden ignoriert');
 }
 
 function lagerbestand(string $sku): int
@@ -279,19 +320,32 @@ function test_gastbestellung_legt_bestellung_an_und_verringert_bestand(): void
     check(($_SESSION['cart'] ?? []) === [], 'Warenkorb muss danach leer sein');
 }
 
-function test_kasse_prueft_pflichtfelder_und_agb(): void
+function test_kasse_prueft_pflichtfelder(): void
 {
-    $r = bestellen(aenderungen: ['zip' => '12', 'agb' => '']);
+    $r = bestellen(aenderungen: ['zip' => '12']);
     contains('fünfstellige Postleitzahl', $r['html']);
-    contains('AGB', $r['html']);
-    check(lagerbestand('WS-1001-23') === 2, 'Ohne gültige Eingaben darf nichts gebucht werden');
+    check(!isset($_SESSION['checkout']), 'Ungültige Adresse darf nicht gemerkt werden');
 }
 
-function test_button_heisst_zahlungspflichtig_bestellen(): void
+function test_zahlart_kommt_erst_nach_der_adresse(): void
 {
-    $id = variant_id('WS-1001-23');
-    post('/warenkorb/hinzufuegen', ['csrf_token' => csrf_token(), 'variant_id' => $id]);
-    contains('Zahlungspflichtig bestellen', get('/kasse')['html']);
+    post('/warenkorb/hinzufuegen', ['csrf_token' => csrf_token(), 'variant_id' => variant_id('WS-1001-23')]);
+    $kasse = get('/kasse')['html'];
+    check(!str_contains($kasse, 'name="zahlart"'), 'Auf der Adressseite darf keine Zahlart stehen');
+    check(get('/kasse/zahlung')['headers']['Location'] === '/kasse', 'Ohne Adresse zurück zu Schritt 2');
+
+    check(adresse_eingeben()['headers']['Location'] === '/kasse/zahlung');
+    check((int) query('SELECT COUNT(*) FROM orders')->fetchColumn() === 0, 'Die Adresse allein legt keine Bestellung an');
+    $html = get('/kasse/zahlung')['html'];
+    contains('name="zahlart"', $html);
+    contains('Zahlungspflichtig bestellen', $html);
+}
+
+function test_bestellen_verlangt_agb(): void
+{
+    $r = bestellen(aenderungen: ['agb' => '']);
+    contains('AGB', $r['html']);
+    check(lagerbestand('WS-1001-23') === 2, 'Ohne AGB darf nichts gebucht werden');
 }
 
 function test_zahlung_bestaetigen_setzt_status_bezahlt(): void
@@ -343,9 +397,9 @@ function test_ueberverkauf_wird_verhindert(): void
 {
     $id = variant_id('WS-1001-23');
     post('/warenkorb/hinzufuegen', ['csrf_token' => csrf_token(), 'variant_id' => $id, 'menge' => 2]);
+    adresse_eingeben();
     query('UPDATE product_variants SET stock = 1 WHERE id = ?', [$id]);   // jemand anderes hat inzwischen gekauft
-    $r = post('/kasse', ['csrf_token' => csrf_token(), 'email' => 'gast@example.org', 'name' => 'Erika Muster',
-        'street' => 'Musterweg 1', 'zip' => '12345', 'city' => 'Musterstadt', 'agb' => '1', 'zahlart' => 'paypal']);
+    $r = post('/kasse/zahlung', ['csrf_token' => csrf_token(), 'zahlart' => 'paypal', 'agb' => '1']);
     contains('nicht mehr genug auf Lager', $r['html']);
     check((int) query('SELECT COUNT(*) FROM orders')->fetchColumn() === 0, 'Es darf keine halbe Bestellung entstehen');
 }

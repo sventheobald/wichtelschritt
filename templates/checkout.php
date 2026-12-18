@@ -32,20 +32,6 @@
           <input id="city" name="city" required maxlength="200" value="<?= e($daten['city']) ?>" autocomplete="address-level2"></div>
       </div>
     </section>
-
-    <section class="box">
-      <h2 class="h-klein">Zahlungsart</h2>
-      <fieldset class="zahlarten">
-        <legend class="sr">Zahlart wählen</legend>
-        <?php foreach (ZAHLARTEN as $schluessel => $z): ?>
-        <label class="zahlart">
-          <input type="radio" name="zahlart" value="<?= e($schluessel) ?>"<?= $daten['zahlart'] === $schluessel ? ' checked' : '' ?> required>
-          <span><strong><?= e($z['name']) ?></strong><br><span class="klein"><?= e($z['hinweis']) ?></span></span>
-        </label>
-        <?php endforeach; ?>
-      </fieldset>
-      <p class="klein">Demo-Shop: Es wird kein Geld bewegt und es werden keine Zahlungsdaten abgefragt.</p>
-    </section>
   </div>
 
   <aside class="korb__summe" aria-label="Deine Bestellung">
@@ -57,9 +43,7 @@
       <dt class="summe__gesamt">Gesamt</dt><dd class="summe__gesamt"><?= e(format_euro($summe + $versand)) ?></dd>
     </dl>
     <p class="klein">inkl. MwSt.</p>
-    <label class="haken"><input type="checkbox" name="agb" value="1" required>
-      <span>Ich habe die <a href="#">AGB</a> und die <a href="#">Widerrufsbelehrung</a> gelesen.</span></label>
-    <button class="btn btn--breit" type="submit">Zahlungspflichtig bestellen</button>
+    <button class="btn btn--breit" type="submit">Weiter zur Zahlung</button>
     <a class="weiter" href="/warenkorb">← Zurück zum Warenkorb</a>
   </aside>
 </form>

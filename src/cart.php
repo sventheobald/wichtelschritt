@@ -20,6 +20,11 @@ function cart_add(array $query, array $post): array
     }
     $_SESSION['cart'] = $cart;
 
+    // Aus den Empfehlungen im Warenkorb geht es zurück in den Warenkorb, sonst zur Produktseite.
+    // Nur dieser eine feste Wert ist erlaubt, damit niemand auf fremde Seiten umleiten kann.
+    if (($post['zurueck'] ?? '') === 'warenkorb') {
+        return [303, ['Location' => '/warenkorb'], ''];
+    }
     $ziel = '/produkt/' . $variant['slug'] . '?groesse=' . rawurlencode($variant['size']);
     return [303, ['Location' => $ziel], ''];
 }
@@ -42,6 +47,7 @@ function cart_summary(): array
         $gesamt = $menge * $v['price_cents'];
         $positionen[] = [
             'id'     => $v['id'],
+            'product_id' => $v['product_id'],
             'stock'  => $v['stock'],
             'name'   => $v['name'],
             'slug'   => $v['slug'],
@@ -71,7 +77,21 @@ function cart_summary(): array
 
 function cart_show(array $query, array $post): string
 {
-    return render('cart', cart_summary());
+    $warenkorb = cart_summary();
+    $imKorb = array_unique(array_column($warenkorb['positionen'], 'product_id'));
+
+    // Empfehlungen: echte Kaufdaten, wenn es sie gibt. Sonst ehrlich „Passt dazu“ statt
+    // „Kunden kauften auch“, denn ohne Bestellungen wäre die zweite Überschrift falsch.
+    if (!$imKorb) {
+        $titel = 'Aktuelle Angebote';
+        $empfehlungen = offers(4);
+    } elseif ($empfehlungen = also_bought($imKorb, 4)) {
+        $titel = 'Kunden kauften auch';
+    } else {
+        $titel = 'Passt dazu';
+        $empfehlungen = accessories($imKorb, 4);
+    }
+    return render('cart', $warenkorb + ['empfehlungen' => $empfehlungen, 'empfehlungen_titel' => $titel]);
 }
 
 

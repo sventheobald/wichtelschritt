@@ -181,7 +181,7 @@ function variants_by_ids(array $ids): array
         return [];
     }
     return query(
-        'SELECT v.id, v.size, v.stock, p.name, p.slug, p.price_cents, p.old_price_cents, p.image_path
+        'SELECT v.id, v.product_id, v.size, v.stock, p.name, p.slug, p.price_cents, p.old_price_cents, p.image_path
            FROM product_variants v JOIN products p ON p.id = v.product_id
           WHERE v.id IN (' . placeholders($ids) . ') AND p.is_active = 1',
         $ids
@@ -345,4 +345,78 @@ function all_variants(): array
 function set_stock(int $variantId, int $stock): void
 {
     query('UPDATE product_variants SET stock = ? WHERE id = ?', [$stock, $variantId]);
+}
+
+// --- Empfehlungen im Warenkorb ----------------------------------------------
+
+/** Spalten, die eine Empfehlungskarte braucht. */
+const EMPFEHLUNG_SPALTEN = 'p.id, p.name, p.slug, p.price_cents, p.old_price_cents, p.is_featured,
+                            p.content_qty, p.unit, p.image_path';
+
+/**
+ * „Kunden kauften auch“: Artikel, die in bezahlten Bestellungen zusammen mit den
+ * Artikeln im Warenkorb gekauft wurden, die häufigsten zuerst.
+ */
+function also_bought(array $productIds, int $limit): array
+{
+    $ph = placeholders($productIds);
+    $rows = query(
+        "SELECT " . EMPFEHLUNG_SPALTEN . ", COUNT(DISTINCT andere.order_id) AS anzahl
+           FROM order_items eigene
+           JOIN product_variants ev ON ev.id = eigene.variant_id
+           JOIN order_items andere ON andere.order_id = eigene.order_id
+           JOIN product_variants av ON av.id = andere.variant_id
+           JOIN products p ON p.id = av.product_id
+           JOIN orders o ON o.id = eigene.order_id
+          WHERE ev.product_id IN ($ph) AND p.id NOT IN ($ph)
+            AND o.status IN ('paid', 'shipped') AND p.is_active = 1
+          GROUP BY p.id
+          ORDER BY anzahl DESC, p.name
+          LIMIT ?",
+        [...$productIds, ...$productIds, $limit]
+    )->fetchAll();
+    return attach_quick_add($rows);
+}
+
+/** „Passt dazu“: Zubehör, das noch nicht im Warenkorb liegt, Angebote zuerst. */
+function accessories(array $excludeIds, int $limit): array
+{
+    $params = $excludeIds;
+    $ohne = $excludeIds ? 'AND p.id NOT IN (' . placeholders($excludeIds) . ')' : '';
+    $rows = query(
+        "SELECT " . EMPFEHLUNG_SPALTEN . "
+           FROM products p JOIN categories c ON c.id = p.category_id
+          WHERE c.slug = 'zubehoer' AND p.is_active = 1 $ohne
+          ORDER BY p.is_featured DESC, p.price_cents
+          LIMIT ?",
+        [...$params, $limit]
+    )->fetchAll();
+    return attach_quick_add($rows);
+}
+
+/** Aktuelle Angebote, z. B. für den leeren Warenkorb. */
+function offers(int $limit): array
+{
+    return attach_quick_add(query(
+        "SELECT " . EMPFEHLUNG_SPALTEN . " FROM products p
+          WHERE p.is_active = 1 AND p.is_featured = 1 ORDER BY p.name LIMIT ?",
+        [$limit]
+    )->fetchAll());
+}
+
+/**
+ * Artikel mit nur einer Variante (Zubehör) bekommen deren ID, damit sie direkt
+ * in den Warenkorb gelegt werden können. Schuhe brauchen erst eine Größe.
+ */
+function attach_quick_add(array $products): array
+{
+    $products = attach_sizes($products);
+    foreach ($products as &$p) {
+        $p['quick_variant'] = null;
+        if (count($p['sizes']) === 1) {
+            $v = query('SELECT id FROM product_variants WHERE product_id = ? AND stock > 0', [$p['id']])->fetch();
+            $p['quick_variant'] = $v ? (int) $v['id'] : null;
+        }
+    }
+    return $products;
 }

@@ -10,6 +10,7 @@ $icon = fn (string $d) => '<svg class="icon" aria-hidden="true" viewBox="0 0 24 
   <p class="lead">Kleine Füße warten auf große Schritte. Stöbere in unseren Lauflernschuhen.</p>
   <a class="btn" href="/kategorie/lauflernschuhe">Lauflernschuhe entdecken</a>
 </section>
+<?php include __DIR__ . '/_empfehlungen.php'; ?>
 <?php else: $schritt = 1; include __DIR__ . '/_schritte.php'; ?>
 <h1>Warenkorb <span class="leise">(<?= $anzahl ?> Artikel)</span></h1>
 
@@ -22,7 +23,7 @@ $icon = fn (string $d) => '<svg class="icon" aria-hidden="true" viewBox="0 0 24 
       </a>
       <div class="posten__text">
         <a class="posten__name" href="<?= e(url('/produkt/' . $pos['slug'], ['groesse' => $pos['size']])) ?>"><?= e($pos['name']) ?></a>
-        <span class="klein">Größe <?= e($pos['size']) ?> · <?= e(format_euro($pos['price'])) ?> pro Paar</span>
+        <span class="klein"><?php if ($pos['size'] === 'Einheitsgröße'): ?><?= e(format_euro($pos['price'])) ?> pro Stück<?php else: ?>Größe <?= e($pos['size']) ?> · <?= e(format_euro($pos['price'])) ?> pro Paar<?php endif; ?></span>
         <?php if ($pos['menge'] >= $pos['stock']): ?><span class="klein posten__knapp">Nur noch <?= (int) $pos['stock'] ?> auf Lager</span><?php endif; ?>
       </div>
 
@@ -72,4 +73,5 @@ $icon = fn (string $d) => '<svg class="icon" aria-hidden="true" viewBox="0 0 24 
     <a class="weiter" href="/">← Weiter einkaufen</a>
   </aside>
 </div>
+<?php include __DIR__ . '/_empfehlungen.php'; ?>
 <?php endif; ?>

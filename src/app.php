@@ -45,6 +45,8 @@ function handle_request(string $method, string $path, array $query = [], array $
         ['POST', '#^/abmelden$#',                'logout'],
         ['GET',  '#^/kasse$#',                   'checkout_form'],
         ['POST', '#^/kasse$#',                   'checkout'],
+        ['GET',  '#^/kasse/zahlung$#',           'checkout_payment_form'],
+        ['POST', '#^/kasse/zahlung$#',           'checkout_place'],
         ['GET',  '#^/zahlung/(\d+)$#',           'payment_page'],
         ['POST', '#^/zahlung/(\d+)$#',           'payment_submit'],
         ['GET',  '#^/bestellung/(\d+)$#',        'order_confirmation'],

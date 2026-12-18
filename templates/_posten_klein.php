@@ -7,7 +7,7 @@
       <span class="mini__menge" aria-hidden="true"><?= (int) $p['menge'] ?></span>
     </span>
     <span class="mini__text"><strong><?= e($p['name']) ?></strong>
-      <span class="klein">Größe <?= e($p['size']) ?> · <?= (int) $p['menge'] ?> Stück</span></span>
+      <span class="klein"><?= $p['size'] === 'Einheitsgröße' ? '' : 'Größe ' . e($p['size']) . ' · ' ?><?= (int) $p['menge'] ?> Stück</span></span>
     <span class="mini__preis"><?= e(format_euro($p['gesamt'])) ?></span>
   </li>
   <?php endforeach; ?>
