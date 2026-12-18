@@ -148,3 +148,5 @@ td form { display: inline-flex; gap: 6px; align-items: center; margin: 2px 6px 2
 
 /* Logo: Wichtel-Silhouette */
 .logo img { height: 42px; width: auto; }
+/* Schriftzug: Poppins Bold (SIL Open Font License) als Pfad, abgerundete Ecken */
+.logo .logo__schrift { height: 24px; width: auto; fill: currentColor; }
