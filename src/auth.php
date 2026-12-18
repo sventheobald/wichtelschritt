@@ -1,0 +1,49 @@
+<?php
+/** Konto: Registrierung, Login, Logout (UC07, UC08). */
+
+function register_form(array $query, array $post): string
+{
+    return render('register', ['errors' => [], 'name' => '', 'email' => '']);
+}
+
+function register(array $query, array $post): array|string
+{
+    if (!csrf_valid($post)) {
+        return [400, [], 'Ungültige Anfrage'];
+    }
+    $name = param($post, 'name', 100);
+    $email = mb_strtolower(param($post, 'email', 200));
+    $password = is_string($post['password'] ?? null) ? $post['password'] : '';
+    $errors = [];
+
+    if ($name === '') {
+        $errors [] = 'Bitte gib deinen Namen ein.';
+     }
+
+     if (filter_var($email, FILTER_VALIDATE_EMAIL) === false) {
+        $errors[] = 'Bitte gib eine gültige E-Mail-Adresse ein.';
+    }
+
+    if (mb_strlen($password) < 10) {
+        $errors[] = 'Das Passwort muss mindestens 10 Zeichen lang sein.';
+    }
+    if (user_by_email($email) !== null) {
+        $errors[] = 'Zu dieser E-Mail-Adresse gibt es schon ein Konto.';
+    }
+    if ($errors) {
+        return render('register', ['errors' => $errors, 'name' => $name, 'email' => $email]);
+    }
+
+    $userId = create_user($name, $email, password_hash($password, PASSWORD_DEFAULT));
+    login_user($userId);
+    return [303, ['Location' => '/'], ''];
+}
+
+/** Meldet einen Nutzer an. Die neue Session-ID schützt vor Session-Fixation. */
+function login_user(int $userId): void
+{
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        session_regenerate_id(true);
+    }
+    $_SESSION['user_id'] = $userId;
+}

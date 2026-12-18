@@ -11,6 +11,7 @@ require_once __DIR__ . '/helpers.php';
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/repository.php';
 require_once __DIR__ . '/cart.php';
+require_once __DIR__ . '/auth.php';
 
 final class NotFound extends Exception {}
 
@@ -31,25 +32,34 @@ function handle_request(string $method, string $path, array $query = [], array $
         ['GET', '#^/kategorie/([a-z0-9-]+)$#',   'page_category'],
         ['GET', '#^/produkt/([a-z0-9-]+)$#',     'page_product'],
         ['GET', '#^/suche$#',                    'page_search'],
-        ['POST', '#^/warenkorb/hinzufuegen$#', 'cart_add'],
+        ['POST', '#^/warenkorb/hinzufuegen$#',   'cart_add'],
         ['POST', '#^/warenkorb/aendern$#',       'cart_update'],
-        ['GET', '#^/warenkorb$#', 'cart_show'],
+        ['GET', '#^/warenkorb$#',                 'cart_show'],
+        ['GET',  '#^/registrieren$#',            'register_form'],
+        ['POST', '#^/registrieren$#',            'register'],
     ];
 
     try {
+        // Eine Adresse kann mehrere Routen haben, z. B. GET und POST für /registrieren.
+        $allowed = [];
         foreach ($routes as [$routeMethod, $pattern, $handler]) {
-            if (preg_match($pattern, $path, $m)) {
-                if ($method !== $routeMethod) {
-                    return [405, security_headers() + ['Allow' => $routeMethod], 'Methode nicht erlaubt'];
-                }
-                $result = $handler($query, $post, ...array_slice($m, 1));
-                // Handler geben entweder HTML oder [Status, Header, HTML] zurück (z. B. Weiterleitungen).
-                if (is_string($result)) {
-                    return [200, security_headers(), $result];
-                }
-                [$status, $headers, $body] = $result;
-                return [$status, security_headers() + $headers, $body];
+            if (!preg_match($pattern, $path, $m)) {
+                continue;
             }
+            if ($method !== $routeMethod) {
+                $allowed[] = $routeMethod;
+                continue;
+            }
+            $result = $handler($query, $post, ...array_slice($m, 1));
+            // Handler geben entweder HTML oder [Status, Header, HTML] zurück (z. B. Weiterleitungen).
+            if (is_string($result)) {
+                return [200, security_headers(), $result];
+            }
+            [$status, $headers, $body] = $result;
+            return [$status, security_headers() + $headers, $body];
+        }
+        if ($allowed) {
+            return [405, security_headers() + ['Allow' => implode(', ', $allowed)], 'Methode nicht erlaubt'];
         }
         throw new NotFound();
     } catch (NotFound) {

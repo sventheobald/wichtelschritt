@@ -187,3 +187,18 @@ function variants_by_ids(array $ids): array
         $ids
     )->fetchAll();
 }
+
+/** Ein Nutzer über seine E-Mail-Adresse, sonst null. */
+function user_by_email(string $email): ?array
+{
+    return query('SELECT id, email, password_hash, name, role FROM users WHERE email = ?', [$email])
+        ->fetch() ?: null;
+}
+
+/** Legt einen Kunden an und gibt seine neue ID zurück. */
+function create_user(string $name, string $email, string $passwordHash): int
+{
+    query('INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)',
+        [$name, $email, $passwordHash]);
+    return (int) db()->lastInsertId();
+}
