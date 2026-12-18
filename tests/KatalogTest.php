@@ -16,9 +16,22 @@ set_error_handler(function (int $no, string $msg, string $file, int $line) {
 });
 
 function get(string $path, array $query = []): array
+
 {
     [$status, $headers, $body] = handle_request('GET', $path, $query);
     return ['status' => $status, 'headers' => $headers, 'html' => $body];
+}
+
+function post(string $path, array $data): array
+{
+    [$status, $headers, $body] = handle_request('POST', $path, [], $data);
+    return ['status' => $status, 'headers' => $headers, 'html' => $body];
+}
+
+/** ID einer Variante über ihre Artikelnummer, z. B. 'WS-1001-23'. */
+function variant_id(string $sku): int
+{
+    return (int) query('SELECT id FROM product_variants WHERE sku = ?', [$sku])->fetchColumn();
 }
 
 function check(bool $condition, string $message = ''): void
@@ -42,6 +55,8 @@ function test_startseite_zeigt_angebote_und_kategorien(): void
     contains('Lauflernschuh Wichtel', $r['html']);
     contains('Krabbelschuhe', $r['html']);
 }
+
+
 
 function test_kategorie_enthaelt_produkte_der_unterkategorien(): void
 {
@@ -152,6 +167,7 @@ function test_csrf_token_wird_geprueft(): void
     check(!csrf_valid([]));
 }
 
+
 // --- Hilfsfunktionen ----------------------------------------------------------
 
 function test_euro_format(): void
@@ -172,11 +188,39 @@ function test_groessenbereich(): void
     check(size_range(['Einheitsgröße']) === 'Einheitsgröße');
 }
 
+// --- Warenkorb ------------------------------------------------------------
+
+function test_warenkorb_menge_bleibt_beim_bestand(): void
+{
+    // Lauflernschuh Wichtel, Größe 23, hat 2 Stück auf Lager.
+    $id = variant_id('WS-1001-23');
+    for ($i = 0; $i < 3; $i++) {
+        post('/warenkorb/hinzufuegen', ['csrf_token' => csrf_token(), 'variant_id' => $id]);
+    }
+    check($_SESSION['cart'][$id] === 2, 'Menge darf nicht über den Bestand gehen');
+}
+
+function test_ohne_csrf_token_bleibt_warenkorb_leer(): void
+{
+    $id = variant_id('WS-1001-23');
+    $r = post('/warenkorb/hinzufuegen', ['variant_id' => $id]);
+    check($r['status'] === 400, 'Ohne Token muss die Anfrage abgelehnt werden');
+    check(!isset($_SESSION['cart']), 'Ohne Token darf nichts im Warenkorb landen');
+}
+
+function test_menge_null_entfernt_artikel(): void
+{
+    $id = variant_id('WS-1001-23');
+    post('/warenkorb/hinzufuegen', ['csrf_token' => csrf_token(), 'variant_id' => $id]);
+    post('/warenkorb/aendern', ['csrf_token' => csrf_token(), 'variant_id' => $id, 'menge' => 0]);
+    check(!isset($_SESSION['cart'][$id]), 'Menge 0 muss den Artikel entfernen');
+}
 // --- Testlauf -------------------------------------------------------------------
 
 $tests = array_filter(get_defined_functions()['user'], fn ($f) => str_starts_with($f, 'test_'));
 $failed = 0;
 foreach ($tests as $test) {
+    $_SESSION = [];
     db(db_connect(':memory:'));   // frische Datenbank für jeden Test
     init_db();
     seed_db();
