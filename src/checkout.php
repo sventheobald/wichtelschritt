@@ -20,7 +20,8 @@ function checkout_form(array $query, array $post): array|string
         return [303, ['Location' => '/warenkorb'], ''];
     }
     // Angemeldete Kundschaft: Name und E-Mail vorausfüllen.
-    $user = isset($_SESSION['user_id']) ? user_by_id($_SESSION['user_id']) : null;
+    $userId = current_user_id();
+    $user = $userId !== null ? user_by_id($userId) : null;
     $daten = array_fill_keys(CHECKOUT_FIELDS, '');
     if ($user) {
         $daten['email'] = $user['email'];
@@ -64,7 +65,7 @@ function checkout(array $query, array $post): array|string
 
     $total = $warenkorb['summe'] + $warenkorb['versand'];
     try {
-        $orderId = create_order($daten + ['user_id' => $_SESSION['user_id'] ?? null], $warenkorb['positionen'], $total);
+        $orderId = create_order($daten + ['user_id' => current_user_id()], $warenkorb['positionen'], $total);
     } catch (OutOfStock $e) {
         $errors[] = 'Leider nicht mehr genug auf Lager: ' . $e->getMessage() . '. Bitte passe den Warenkorb an.';
         return render('checkout', $warenkorb + ['daten' => $daten, 'errors' => $errors]);

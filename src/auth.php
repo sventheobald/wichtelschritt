@@ -82,3 +82,17 @@ function login_user(int $userId): void
     }
     $_SESSION['user_id'] = $userId;
 }
+
+/**
+ * ID der angemeldeten Person oder null. Gibt es das Konto nicht mehr
+ * (z. B. nach dem Neuanlegen der Datenbank), wird die Anmeldung verworfen.
+ */
+function current_user_id(): ?int
+{
+    $id = $_SESSION['user_id'] ?? null;
+    if ($id !== null && user_by_id((int) $id) === null) {
+        unset($_SESSION['user_id']);
+        return null;
+    }
+    return $id === null ? null : (int) $id;
+}

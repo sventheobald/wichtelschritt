@@ -319,6 +319,14 @@ function test_ueberverkauf_wird_verhindert(): void
     check((int) query('SELECT COUNT(*) FROM orders')->fetchColumn() === 0, 'Es darf keine halbe Bestellung entstehen');
 }
 
+function test_veraltete_anmeldung_fuehrt_zu_gastbestellung(): void
+{
+    $_SESSION['user_id'] = 999;   // Konto gibt es nicht (mehr), z. B. nach dem Neuanlegen der Datenbank
+    $r = bestellen();
+    check($r['status'] === 303, 'Bestellung muss trotzdem klappen');
+    check(!isset($_SESSION['user_id']), 'Veraltete Anmeldung muss verworfen werden');
+}
+
 // --- Testlauf -------------------------------------------------------------------
 
 $tests = array_filter(get_defined_functions()['user'], fn ($f) => str_starts_with($f, 'test_'));
