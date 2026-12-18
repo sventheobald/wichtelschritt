@@ -16,7 +16,13 @@
     <?php if ($product['is_featured']): ?><span class="badge">Angebot</span><?php endif; ?>
     <h1><?= e($product['name']) ?></h1>
     <p class="lead"><?= e($product['description']) ?></p>
+    <?php if ($product['old_price_cents']): ?>
+    <p class="preis preis--gross"><span class="preis--angebot">Angebotspreis <?= e(format_euro($product['price_cents'])) ?></span></p>
+    <p class="klein">Niedrigster Preis der letzten 30 Tage: <del><?= e(format_euro($product['old_price_cents'])) ?></del>
+      (−<?= (int) round(100 - $product['price_cents'] * 100 / $product['old_price_cents']) ?> %)</p>
+    <?php else: ?>
     <p class="preis preis--gross"><?= e(format_euro($product['price_cents'])) ?></p>
+    <?php endif; ?>
     <?php $grundpreis = base_price($product['price_cents'], $product['content_qty'], $product['unit']); ?>
     <p class="klein"><?php if ($grundpreis): ?>Grundpreis <?= e($grundpreis) ?> · <?php endif; ?>inkl. MwSt., zzgl. Versand</p>
 

@@ -35,6 +35,8 @@ CREATE TABLE products (
     brand       TEXT NOT NULL,
     description TEXT NOT NULL,
     price_cents INTEGER NOT NULL CHECK (price_cents >= 0),
+    -- Streichpreis bei Angeboten: niedrigster Preis der letzten 30 Tage (§ 11 PAngV)
+    old_price_cents INTEGER CHECK (old_price_cents IS NULL OR old_price_cents > price_cents),
     image_path  TEXT,
     is_active   INTEGER NOT NULL DEFAULT 1 CHECK (is_active IN (0, 1)),
     is_featured INTEGER NOT NULL DEFAULT 0 CHECK (is_featured IN (0, 1)),

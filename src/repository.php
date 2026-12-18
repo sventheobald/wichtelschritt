@@ -110,7 +110,7 @@ function find_products(array $categoryIds = [], ?string $size = null, ?string $s
 
     $total = (int) query("SELECT COUNT(*) FROM products p WHERE $whereSql", $params)->fetchColumn();
     $rows = query(
-        "SELECT p.id, p.name, p.slug, p.price_cents, p.is_featured, p.content_qty, p.unit, p.image_path,
+        "SELECT p.id, p.name, p.slug, p.price_cents, p.old_price_cents, p.is_featured, p.content_qty, p.unit, p.image_path,
                 c.name AS category_name
            FROM products p JOIN categories c ON c.id = p.category_id
           WHERE $whereSql

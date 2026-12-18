@@ -72,12 +72,13 @@ function seed_db(?string $file = null): void
 
     foreach ($data['products'] as $prod) {
         query(
-            'INSERT INTO products (category_id, name, slug, brand, description, price_cents,
+            'INSERT INTO products (category_id, name, slug, brand, description, price_cents, old_price_cents,
                                    is_active, is_featured, content_qty, unit, image_path)
-             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
             [
                 $categoryIds[$prod['category']], $prod['name'], $prod['slug'], $data['brand'],
-                $prod['description'], $prod['price_cents'], (int) ($prod['active'] ?? true),
+                $prod['description'], $prod['price_cents'], $prod['old_price_cents'] ?? null,
+                (int) ($prod['active'] ?? true),
                 (int) ($prod['featured'] ?? false), $prod['content_qty'] ?? null, $prod['unit'] ?? null,
                 product_image_path($prod['sku']),
             ]

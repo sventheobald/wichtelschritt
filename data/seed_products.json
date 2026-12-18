@@ -14,7 +14,7 @@
     {"slug": "zubehoer", "name": "Zubehör", "description": "Fußmessschablone, Pflege und alles, was kleine Schuhe sonst noch brauchen."}
   ],
   "products": [
-    {"sku": "WS-0101", "name": "Krabbelschuh Igelchen", "slug": "krabbelschuh-igelchen", "category": "krabbelschuhe", "price_cents": 2495, "featured": true,
+    {"sku": "WS-0101", "old_price_cents": 2995, "name": "Krabbelschuh Igelchen", "slug": "krabbelschuh-igelchen", "category": "krabbelschuhe", "price_cents": 2495, "featured": true,
      "description": "Weicher Krabbelschuh aus Leder mit Gummizug am Knöchel, damit er beim Krabbeln nicht rutscht.",
      "stock": {"17": 6, "18": 5, "19": 7, "20": 4, "21": 3}},
     {"sku": "WS-0102", "name": "Krabbelschuh Mäuschen", "slug": "krabbelschuh-maeuschen", "category": "krabbelschuhe", "price_cents": 2495,
@@ -30,7 +30,7 @@
      "description": "Schlichter Klassiker aus weichem Glattleder.",
      "stock": {"17": 7, "18": 6, "19": 6, "20": 4, "21": 3}},
 
-    {"sku": "WS-1001", "name": "Lauflernschuh Wichtel", "slug": "lauflernschuh-wichtel", "category": "lauflern-halbschuhe", "price_cents": 4995, "featured": true,
+    {"sku": "WS-1001", "old_price_cents": 5995, "name": "Lauflernschuh Wichtel", "slug": "lauflernschuh-wichtel", "category": "lauflern-halbschuhe", "price_cents": 4995, "featured": true,
      "description": "Weicher Halbschuh aus Leder mit biegsamer Sohle und Klettverschluss, damit kleine Füße beim Laufenlernen viel spüren.",
      "stock": {"19": 5, "20": 3, "21": 8, "22": 0, "23": 2, "24": 4}},
     {"sku": "WS-1002", "name": "Lauflernschuh Sternchen", "slug": "lauflernschuh-sternchen", "category": "lauflern-halbschuhe", "price_cents": 5495,
@@ -58,7 +58,7 @@
      "description": "Minimalistischer Barfußschuh, der kaum mehr wiegt als eine Socke.",
      "stock": {"19": 3, "20": 3, "21": 5, "22": 4, "23": 3}},
 
-    {"sku": "WS-2001", "name": "Sandale Fröschchen", "slug": "sandale-froeschchen", "category": "sandalen", "price_cents": 3995, "featured": true,
+    {"sku": "WS-2001", "old_price_cents": 4495, "name": "Sandale Fröschchen", "slug": "sandale-froeschchen", "category": "sandalen", "price_cents": 3995, "featured": true,
      "description": "Sandale mit geschlossener Zehenkappe und zwei Klettriemen.",
      "stock": {"20": 4, "21": 5, "22": 5, "23": 4, "24": 3, "25": 2, "26": 2}},
     {"sku": "WS-2002", "name": "Sandale Marienkäfer", "slug": "sandale-marienkaefer", "category": "sandalen", "price_cents": 3795,
@@ -96,7 +96,7 @@
     {"sku": "WS-4001", "name": "Fußmessschablone", "slug": "fussmessschablone", "category": "zubehoer", "price_cents": 295,
      "description": "Stabile Pappschablone für die Größen 17 bis 26 zum Nachmessen zu Hause.",
      "stock": {"Einheitsgröße": 120}},
-    {"sku": "WS-4002", "name": "Lederpflege sanft, 75 ml", "slug": "lederpflege-sanft", "category": "zubehoer", "price_cents": 695, "featured": true,
+    {"sku": "WS-4002", "old_price_cents": 895, "name": "Lederpflege sanft, 75 ml", "slug": "lederpflege-sanft", "category": "zubehoer", "price_cents": 695, "featured": true,
      "content_qty": 75, "unit": "ml",
      "description": "Milde Pflegecreme für Kinderschuhe aus Glattleder.",
      "stock": {"Einheitsgröße": 60}},

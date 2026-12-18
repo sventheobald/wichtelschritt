@@ -388,6 +388,22 @@ function test_groessenberater_meldet_ausverkaufte_groesse(): void
     contains('nicht lieferbar', get('/produkt/lauflernschuh-wichtel', ['fuss' => '134'])['html']);
 }
 
+// --- Angebote ---------------------------------------------------------------
+
+function test_angebot_zeigt_streichpreis_und_angebotspreis(): void
+{
+    $html = get('/')['html'];
+    contains('<del class="preis--alt"><span class="sr">statt </span>59,95' . NBSP . '€</del>', $html);
+    contains('<span class="preis--angebot">49,95' . NBSP . '€</span>', $html);
+}
+
+function test_angebot_nennt_niedrigsten_preis_der_letzten_30_tage(): void
+{
+    $html = get('/produkt/lauflernschuh-wichtel')['html'];
+    contains('Niedrigster Preis der letzten 30 Tage', $html);
+    contains('(−17 %)', $html);
+}
+
 // --- Testlauf -------------------------------------------------------------------
 
 $tests = array_filter(get_defined_functions()['user'], fn ($f) => str_starts_with($f, 'test_'));
