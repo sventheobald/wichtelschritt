@@ -215,6 +215,33 @@ function test_menge_null_entfernt_artikel(): void
     post('/warenkorb/aendern', ['csrf_token' => csrf_token(), 'variant_id' => $id, 'menge' => 0]);
     check(!isset($_SESSION['cart'][$id]), 'Menge 0 muss den Artikel entfernen');
 }
+
+// --- Konto ----------------------------------------------------------------
+
+function test_registrierung_speichert_nur_hash(): void
+{
+    post('/registrieren', ['csrf_token' => csrf_token(), 'name' => 'Test',
+        'email' => 'Test@Example.org', 'password' => 'sehrgeheim123']);
+    $user = user_by_email('test@example.org');
+    check($user !== null, 'Konto muss angelegt sein (E-Mail klein geschrieben)');
+    check($user['password_hash'] !== 'sehrgeheim123', 'Passwort darf nicht im Klartext stehen');
+    check(password_verify('sehrgeheim123', $user['password_hash']), 'Hash muss zum Passwort passen');
+}
+
+function test_login_mit_falschem_passwort_scheitert(): void
+{
+    create_user('Test', 'test@example.org', password_hash('sehrgeheim123', PASSWORD_DEFAULT));
+    $r = post('/anmelden', ['csrf_token' => csrf_token(), 'email' => 'test@example.org', 'password' => 'falsch']);
+    contains('E-Mail oder Passwort ist falsch.', $r['html']);
+    check(!isset($_SESSION['user_id']), 'Nutzer darf nicht angemeldet sein');
+}
+
+function test_login_mit_richtigem_passwort(): void
+{
+    $id = create_user('Test', 'test@example.org', password_hash('sehrgeheim123', PASSWORD_DEFAULT));
+    post('/anmelden', ['csrf_token' => csrf_token(), 'email' => 'test@example.org', 'password' => 'sehrgeheim123']);
+    check(($_SESSION['user_id'] ?? null) === $id, 'Nutzer muss angemeldet sein');
+}
 // --- Testlauf -------------------------------------------------------------------
 
 $tests = array_filter(get_defined_functions()['user'], fn ($f) => str_starts_with($f, 'test_'));
