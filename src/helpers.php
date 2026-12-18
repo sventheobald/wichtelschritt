@@ -110,3 +110,10 @@ function csrf_valid(array $post): bool
         && is_string($post['csrf_token'])
         && hash_equals($_SESSION['csrf_token'], $post['csrf_token']);
 }
+
+/** Zeitstempel aus SQLite (UTC) als deutsche Zeit: "18.12.2026, 17:35" */
+function format_datetime(string $utc): string
+{
+    $zeit = new DateTime($utc, new DateTimeZone('UTC'));
+    return $zeit->setTimezone(new DateTimeZone('Europe/Berlin'))->format('d.m.Y, H:i');
+}

@@ -327,6 +327,48 @@ function test_veraltete_anmeldung_fuehrt_zu_gastbestellung(): void
     check(!isset($_SESSION['user_id']), 'Veraltete Anmeldung muss verworfen werden');
 }
 
+
+// --- Admin ----------------------------------------------------------------
+
+function als_admin_anmelden(): void
+{
+    $id = create_user('Admin', 'admin@example.org', password_hash('sehrgeheim123', PASSWORD_DEFAULT));
+    query("UPDATE users SET role = 'admin' WHERE id = ?", [$id]);
+    $_SESSION['user_id'] = $id;
+}
+
+function test_admin_ohne_anmeldung_leitet_zur_anmeldung(): void
+{
+    $r = get('/admin');
+    check($r['status'] === 303 && $r['headers']['Location'] === '/anmelden');
+}
+
+function test_admin_fuer_normale_kunden_verboten(): void
+{
+    $_SESSION['user_id'] = create_user('Kunde', 'kunde@example.org', password_hash('sehrgeheim123', PASSWORD_DEFAULT));
+    check(get('/admin')['status'] === 403, 'Kunden dürfen nicht in den Admin-Bereich');
+}
+
+function test_admin_markiert_bestellung_als_versendet(): void
+{
+    $orderId = (int) substr(bestellen()['headers']['Location'], strlen('/zahlung/'));
+    post('/zahlung/' . $orderId, ['csrf_token' => csrf_token(), 'aktion' => 'bezahlen']);
+    als_admin_anmelden();
+    post('/admin/bestellung/' . $orderId . '/versendet', ['csrf_token' => csrf_token()]);
+    check(order_by_id($orderId)['status'] === 'shipped', 'Bestellung muss versendet sein');
+}
+
+function test_admin_setzt_bestand_und_lehnt_negative_werte_ab(): void
+{
+    als_admin_anmelden();
+    $id = variant_id('WS-1001-23');
+    post('/admin/bestand', ['csrf_token' => csrf_token(), 'variant_id' => $id, 'stock' => 7]);
+    check(lagerbestand('WS-1001-23') === 7, 'Bestand muss 7 sein');
+    $r = post('/admin/bestand', ['csrf_token' => csrf_token(), 'variant_id' => $id, 'stock' => -5]);
+    check($r['status'] === 400 && lagerbestand('WS-1001-23') === 7, 'Negativer Bestand muss abgelehnt werden');
+}
+
+
 // --- Testlauf -------------------------------------------------------------------
 
 $tests = array_filter(get_defined_functions()['user'], fn ($f) => str_starts_with($f, 'test_'));

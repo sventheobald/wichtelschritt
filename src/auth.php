@@ -96,3 +96,23 @@ function current_user_id(): ?int
     }
     return $id === null ? null : (int) $id;
 }
+
+/** Nur für Admins: sonst zur Anmeldung (nicht angemeldet) oder 403 (kein Admin). */
+function require_admin(): ?array
+{
+    $id = current_user_id();
+    if ($id === null) {
+        return [303, ['Location' => '/anmelden'], ''];
+    }
+    if (user_by_id($id)['role'] !== 'admin') {
+        return [403, [], 'Kein Zugriff'];
+    }
+    return null;
+}
+
+/** true, wenn die angemeldete Person Admin ist. */
+function is_admin(): bool
+{
+    $id = current_user_id();
+    return $id !== null && user_by_id($id)['role'] === 'admin';
+}

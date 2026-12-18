@@ -306,3 +306,30 @@ function cancel_order(int $orderId): void
     }
     $pdo->commit();
 }
+
+/** Alle Bestellungen, neueste zuerst (für den Admin-Bereich). */
+function all_orders(): array
+{
+    return query('SELECT id, created_at, email, ship_name, total_cents, status FROM orders ORDER BY id DESC')
+        ->fetchAll();
+}
+
+/** Markiert eine bezahlte Bestellung als versendet. */
+function mark_order_shipped(int $orderId): void
+{
+    query("UPDATE orders SET status = 'shipped' WHERE id = ? AND status = 'paid'", [$orderId]);
+}
+
+/** Alle Varianten mit Produktname, für die Bestandspflege. */
+function all_variants(): array
+{
+    return query('SELECT v.id, v.sku, v.size, v.stock, p.name
+                    FROM product_variants v JOIN products p ON p.id = v.product_id
+                   ORDER BY p.name, v.id')->fetchAll();
+}
+
+/** Setzt den Bestand einer Variante. */
+function set_stock(int $variantId, int $stock): void
+{
+    query('UPDATE product_variants SET stock = ? WHERE id = ?', [$stock, $variantId]);
+}

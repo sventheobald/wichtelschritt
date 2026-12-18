@@ -24,7 +24,8 @@
       <input id="q" name="q" type="search" placeholder="Schuhe suchen" value="<?= e($q) ?>" maxlength="100">
     </form>
     <div class="kopf__konto">
-      <a href="/warenkorb">Warenkorb (<?= array_sum($_SESSION['cart'] ?? []) ?>)</a>
+    <?php if (is_admin()): ?><a href="/admin">Admin</a><?php endif; ?>  
+    <a href="/warenkorb">Warenkorb (<?= array_sum($_SESSION['cart'] ?? []) ?>)</a>
       <?php if (isset($_SESSION['user_id'])): ?>
         <form method="post" action="/abmelden">
           <?= csrf_field() ?>

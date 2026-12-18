@@ -13,6 +13,8 @@ require_once __DIR__ . '/repository.php';
 require_once __DIR__ . '/cart.php';
 require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/checkout.php';
+require_once __DIR__ . '/admin.php';
+
 
 final class NotFound extends Exception {}
 
@@ -46,6 +48,10 @@ function handle_request(string $method, string $path, array $query = [], array $
         ['GET',  '#^/zahlung/(\d+)$#',           'payment_page'],
         ['POST', '#^/zahlung/(\d+)$#',           'payment_submit'],
         ['GET',  '#^/bestellung/(\d+)$#',        'order_confirmation'],
+        ['GET',  '#^/admin$#',                   'admin_orders'],
+        ['POST', '#^/admin/bestellung/(\d+)/versendet$#', 'admin_ship'],
+        ['GET',  '#^/admin/bestand$#',           'admin_stock'],
+        ['POST', '#^/admin/bestand$#',           'admin_stock_update'],
     ];
 
     try {
