@@ -117,3 +117,10 @@ function format_datetime(string $utc): string
     $zeit = new DateTime($utc, new DateTimeZone('UTC'));
     return $zeit->setTimezone(new DateTimeZone('Europe/Berlin'))->format('d.m.Y, H:i');
 }
+
+/** Empfohlene Schuhgröße (Pariser Stich) für eine Fußlänge in Millimetern. */
+function recommended_size(int $footMm): int
+{
+    $innen = $footMm + config('size_allowance_mm');
+    return (int) ceil($innen / 10 * 1.5);
+}

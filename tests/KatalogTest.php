@@ -368,6 +368,25 @@ function test_admin_setzt_bestand_und_lehnt_negative_werte_ab(): void
     check($r['status'] === 400 && lagerbestand('WS-1001-23') === 7, 'Negativer Bestand muss abgelehnt werden');
 }
 
+// --- Größenberater ----------------------------------------------------------
+
+function test_groessenberater_rechnet_mit_zugabe(): void
+{
+    check(recommended_size(120) === 20, '120 mm + 12 mm Zugabe = Größe 20');
+    check(recommended_size(128) === 21, '128 mm + 12 mm Zugabe = Größe 21');
+}
+
+function test_groessenberater_waehlt_empfohlene_groesse(): void
+{
+    $html = get('/produkt/lauflernschuh-wichtel', ['fuss' => '128'])['html'];
+    contains('empfehlen wir <strong>Größe 21</strong>', $html);
+    contains('Größe 21: auf Lager', $html);
+}
+
+function test_groessenberater_meldet_ausverkaufte_groesse(): void
+{
+    contains('nicht lieferbar', get('/produkt/lauflernschuh-wichtel', ['fuss' => '134'])['html']);
+}
 
 // --- Testlauf -------------------------------------------------------------------
 

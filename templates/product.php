@@ -39,9 +39,20 @@
     ?></p>
 
     <?php if ($multi): ?>
-    <p class="hinweis">Größe finden: Fuß im Stehen messen und 12 bis 17 mm Zugabe rechnen.</p>
+      <form method="get" class="feld">
+      <label for="fuss">Größenberater: Fußlänge in mm</label>
+      <input id="fuss" name="fuss" type="number" min="80" max="200" placeholder="z. B. 120" value="<?= $fuss ?: '' ?>">
+      <button class="btn btn--rand" type="submit">Größe berechnen</button>
+    </form>
+    <?php if ($empfehlung): ?>
+    <p class="hinweis">Bei <?= (int) $fuss ?> mm Fußlänge empfehlen wir <strong>Größe <?= e($empfehlung) ?></strong>
+      (inklusive <?= (int) config('size_allowance_mm') ?> mm Platz zum Wachsen).
+      <?php if (!$selected || $selected['size'] !== $empfehlung): ?>Diese Größe ist leider gerade nicht lieferbar.<?php endif; ?>
+    </p>
+    <?php else: ?>
+    <p class="klein">Fuß im Stehen messen, von der Ferse bis zum längsten Zeh. Die Zugabe rechnen wir automatisch dazu.</p>
     <?php endif; ?>
-
+    <?php endif; ?>
     <?php if ($selected): ?>
 <form method="post" action="/warenkorb/hinzufuegen">
   <?= csrf_field() ?>

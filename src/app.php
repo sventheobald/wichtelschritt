@@ -144,6 +144,15 @@ function page_product(array $query, array $post, string $slug): string
     // Gewünschte Größe nur, wenn es sie gibt und sie vorrätig ist,
     // sonst die erste lieferbare Größe.
     $wanted = param($query, 'groesse', 12);
+
+        // Größenberater: aus der Fußlänge (80 bis 200 mm) die passende Größe berechnen
+        $fuss = (int) ($query['fuss'] ?? 0);
+        $empfehlung = null;
+        if ($fuss >= 80 && $fuss <= 200) {
+            $empfehlung = (string) recommended_size($fuss);
+            $wanted = $empfehlung;
+        }
+
     $selected = null;
     foreach ($variants as $v) {
         if ($v['size'] === $wanted && $v['stock'] > 0) {
@@ -163,6 +172,7 @@ function page_product(array $query, array $post, string $slug): string
     $parent = $category['parent_id'] ? category_by_id($category['parent_id']) : null;
     return render('product', [
         'product' => $product, 'variants' => $variants, 'selected' => $selected,
+        'fuss' => $fuss, 'empfehlung' => $empfehlung,
         'category' => $category, 'parent' => $parent,
         'active_slug' => $parent['slug'] ?? $category['slug'],
     ]);
