@@ -9,6 +9,8 @@
 
 <div class="spalten">
   <aside class="filter" aria-label="Filter">
+    <input type="checkbox" id="filter-umschalter" class="sr"<?= ($art !== '' || $size !== '') ? ' checked' : '' ?>>
+    <label for="filter-umschalter" class="filter__knopf btn btn--rand">Filter und Sortierung</label>
     <form method="get">
       <?php if ($children): ?>
       <fieldset>

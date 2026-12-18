@@ -125,3 +125,19 @@ td form { display: inline-flex; gap: 6px; align-items: center; margin: 2px 6px 2
 .kopf__konto { display: flex; gap: 16px; align-items: center; margin-left: auto; }
 .kopf__konto form { margin: 0; }
 .kopf__konto .btn { min-height: 36px; padding: 0 14px; }
+
+/* Handy: Tabellen als Karten, Filter aufklappbar, Admin-Tabellen seitlich scrollbar */
+.scroll { overflow-x: auto; }
+.filter .filter__knopf { display: none; }
+@media (max-width: 640px) {
+  table.liste thead { display: none; }
+  table.liste tr { display: block; padding: 10px 0; border-bottom: 1px solid var(--rand); }
+  table.liste td { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 4px 0; border: 0; text-align: right; }
+  table.liste td::before { content: attr(data-label); font-weight: 700; text-align: left; }
+  table.liste td form { margin: 0; }
+  .filter { max-width: none; flex-basis: 100%; padding: 12px; }
+  .filter .filter__knopf { display: flex; width: 100%; margin: 0; }
+  .filter form { display: none; margin-top: 14px; }
+  #filter-umschalter:checked ~ form { display: flex; }
+  #filter-umschalter:focus-visible + .filter__knopf { outline: 2px solid var(--akzent); outline-offset: 2px; }
+}

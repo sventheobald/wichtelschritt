@@ -1,6 +1,7 @@
 <?php $title = 'Admin: Bestand'; ?>
 <h1>Bestand</h1>
 <p><a href="/admin">Zu den Bestellungen</a></p>
+<div class="scroll">
 <table>
   <thead><tr><th>Produkt</th><th>Größe</th><th>Art.-Nr.</th><th>Bestand</th></tr></thead>
   <tbody>
@@ -22,3 +23,4 @@
   <?php endforeach; ?>
   </tbody>
 </table>
+</div>

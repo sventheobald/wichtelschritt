@@ -24,15 +24,15 @@
     <input id="city" name="city" required maxlength="200" value="<?= e($daten['city']) ?>" autocomplete="address-level2"></div>
 
   <h2>Deine Bestellung</h2>
-  <table>
+  <table class="liste">
     <thead><tr><th>Artikel</th><th>Größe</th><th>Menge</th><th>Preis</th></tr></thead>
     <tbody>
     <?php foreach ($positionen as $pos): ?>
       <tr>
-        <td><?= e($pos['name']) ?></td>
-        <td><?= e($pos['size']) ?></td>
-        <td><?= (int) $pos['menge'] ?></td>
-        <td><?= e(format_euro($pos['gesamt'])) ?></td>
+        <td data-label="Artikel"><?= e($pos['name']) ?></td>
+        <td data-label="Größe"><?= e($pos['size']) ?></td>
+        <td data-label="Menge"><?= (int) $pos['menge'] ?></td>
+        <td data-label="Preis"><?= e(format_euro($pos['gesamt'])) ?></td>
       </tr>
     <?php endforeach; ?>
     </tbody>

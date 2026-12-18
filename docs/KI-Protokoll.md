@@ -33,6 +33,7 @@ Zugriff auf den Projektordner und einem gemeinsamen Konzept-Dokument.
 | 18.12.2026 | Registrierung, Login, Logout (UC07, UC08) | Großteil des Codes (Vorlagen, Login/Logout, Session-Schutz, Tests) und Korrektur eines Fehlers im Router | Eingabeprüfungen bei der Registrierung und Login-Bedingung selbst geschrieben; eingebaut und im Browser getestet | Im Browser getestet; 28 von 28 Tests bestanden; Passwort-Hash in der Datenbank kontrolliert | |
 | 18.12.2026 | Check-out und simulierte Zahlung (UC09, UC10) | Code von der KI erstellt: Kasse mit Gastbestellung, Bestellung in einer Transaktion mit Bestandsprüfung, simulierte PayPal-Zahlung, Bestätigungsseite, 7 Tests, CSS für Formulare | Umfang vorgegeben (Gastbestellung, PayPal als Simulation); Code geprüft, eingebaut und im Browser getestet | 35 von 35 Tests bestanden | |
 | 18.12.2026 | Admin-Bereich (UC11, UC12) | Großteil des Codes (Zugriffsschutz, Seiten, Vorlagen, Tests) und Erklärungen; Hinweis auf SQL-Injection in meinem ersten Entwurf von set_stock | Abfragen all_orders, mark_order_shipped und set_stock mit Hilfe selbst geschrieben; eingebaut und im Browser getestet | Im Browser getestet; 40 von 40 Tests bestanden | |
+| 18.12.2026 | Mobilansicht | Prüfung auf Handybreite, CSS von der KI: Tabellen als Karten, aufklappbarer Filter, scrollbare Admin-Tabellen | Entscheidung, was angepasst wird; Schuh-Grafiken erstelle ich selbst | Auf 390 px und Desktop geprüft; 40 von 40 Tests bestanden | |
 
 ## Was nicht auf Anhieb stimmte
 

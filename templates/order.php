@@ -18,15 +18,15 @@ $statusText = [
 <?php endif; ?>
 
 <p>Bestellnummer: <strong><?= (int) $order['id'] ?></strong> · Status: <?= e($statusText) ?></p>
-<table>
+<table class="liste">
   <thead><tr><th>Artikel</th><th>Größe</th><th>Menge</th><th>Preis</th></tr></thead>
   <tbody>
   <?php foreach ($items as $item): ?>
     <tr>
-      <td><?= e($item['product_name']) ?></td>
-      <td><?= e($item['size']) ?></td>
-      <td><?= (int) $item['quantity'] ?></td>
-      <td><?= e(format_euro($item['unit_price_cents'] * $item['quantity'])) ?></td>
+      <td data-label="Artikel"><?= e($item['product_name']) ?></td>
+      <td data-label="Größe"><?= e($item['size']) ?></td>
+      <td data-label="Menge"><?= (int) $item['quantity'] ?></td>
+      <td data-label="Preis"><?= e(format_euro($item['unit_price_cents'] * $item['quantity'])) ?></td>
     </tr>
   <?php endforeach; ?>
   </tbody>

@@ -8,6 +8,7 @@ $statusText = ['pending_payment' => 'Zahlung offen', 'paid' => 'Bezahlt',
 <?php if (!$orders): ?>
 <p>Noch keine Bestellungen.</p>
 <?php else: ?>
+<div class="scroll">
 <table>
   <thead><tr><th>Nr.</th><th>Datum</th><th>Kunde</th><th>Betrag</th><th>Status</th></tr></thead>
   <tbody>
@@ -30,4 +31,5 @@ $statusText = ['pending_payment' => 'Zahlung offen', 'paid' => 'Bezahlt',
   <?php endforeach; ?>
   </tbody>
 </table>
+</div>
 <?php endif; ?>

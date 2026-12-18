@@ -3,14 +3,14 @@
 <?php if (!$positionen): ?>
 <p>Dein Warenkorb ist leer. <a href="/">Weiter einkaufen</a></p>
 <?php else: ?>
-<table>
+<table class="liste">
   <thead><tr><th>Artikel</th><th>Größe</th><th>Menge</th><th>Preis</th></tr></thead>
   <tbody>
   <?php foreach ($positionen as $pos): ?>
     <tr>
-      <td><a href="<?= e(url('/produkt/' . $pos['slug'])) ?>"><?= e($pos['name']) ?></a></td>
-      <td><?= e($pos['size']) ?></td>
-      <td>
+      <td data-label="Artikel"><a href="<?= e(url('/produkt/' . $pos['slug'])) ?>"><?= e($pos['name']) ?></a></td>
+      <td data-label="Größe"><?= e($pos['size']) ?></td>
+      <td data-label="Menge">
         <form method="post" action="/warenkorb/aendern">
           <?= csrf_field() ?>
           <input type="hidden" name="variant_id" value="<?= (int) $pos['id'] ?>">
@@ -26,7 +26,7 @@
           <button type="submit">Entfernen</button>
         </form>
       </td>
-      <td><?= e(format_euro($pos['gesamt'])) ?></td>
+      <td data-label="Preis"><?= e(format_euro($pos['gesamt'])) ?></td>
     </tr>
   <?php endforeach; ?>
   </tbody>
