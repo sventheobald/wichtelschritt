@@ -202,3 +202,107 @@ function create_user(string $name, string $email, string $passwordHash): int
         [$name, $email, $passwordHash]);
     return (int) db()->lastInsertId();
 }
+function user_by_id(int $id): ?array
+{
+    return query('SELECT id, email, name, role FROM users WHERE id = ?', [$id])->fetch() ?: null;
+}
+
+// --- Bestellungen (UC09, UC10) ---------------------------------------------
+
+final class OutOfStock extends Exception {}
+
+/**
+ * Legt eine Bestellung mit Positionen und offener Zahlung an und verringert den Bestand.
+ * Alles läuft in einer Transaktion: Reicht der Bestand bei einer Position nicht,
+ * wird nichts gespeichert (OutOfStock).
+ *
+ * @param array $kunde      email, name, street, zip, city, user_id (oder null bei Gastbestellung)
+ * @param array $positionen aus cart_summary(): id, name, size, price, menge
+ */
+function create_order(array $kunde, array $positionen, int $totalCents): int
+{
+    $pdo = db();
+    $pdo->beginTransaction();
+    try {
+        query(
+            'INSERT INTO orders (user_id, email, ship_name, ship_street, ship_zip, ship_city, total_cents)
+             VALUES (?, ?, ?, ?, ?, ?, ?)',
+            [$kunde['user_id'], $kunde['email'], $kunde['name'], $kunde['street'],
+             $kunde['zip'], $kunde['city'], $totalCents]
+        );
+        $orderId = (int) $pdo->lastInsertId();
+
+        foreach ($positionen as $pos) {
+            // Bestand nur verringern, wenn genug da ist. Die Bedingung steht in derselben
+            // Abfrage, damit zwei gleichzeitige Bestellungen nicht beide das letzte Paar bekommen.
+            $updated = query(
+                'UPDATE product_variants SET stock = stock - ? WHERE id = ? AND stock >= ?',
+                [$pos['menge'], $pos['id'], $pos['menge']]
+            )->rowCount();
+            if ($updated !== 1) {
+                throw new OutOfStock($pos['name'] . ' (Größe ' . $pos['size'] . ')');
+            }
+            // Name, Größe und Preis werden kopiert, damit spätere Änderungen die Bestellung nicht verändern.
+            query(
+                'INSERT INTO order_items (order_id, variant_id, product_name, size, unit_price_cents, quantity)
+                 VALUES (?, ?, ?, ?, ?, ?)',
+                [$orderId, $pos['id'], $pos['name'], $pos['size'], $pos['price'], $pos['menge']]
+            );
+        }
+
+        query('INSERT INTO payments (order_id, provider, amount_cents) VALUES (?, ?, ?)',
+            [$orderId, 'paypal_simulation', $totalCents]);
+
+        $pdo->commit();
+        return $orderId;
+    } catch (Throwable $e) {
+        $pdo->rollBack();
+        throw $e;
+    }
+}
+
+function order_by_id(int $id): ?array
+{
+    return query(
+        'SELECT o.*, p.status AS payment_status, p.provider_ref
+           FROM orders o LEFT JOIN payments p ON p.order_id = o.id
+          WHERE o.id = ?',
+        [$id]
+    )->fetch() ?: null;
+}
+
+function order_items(int $orderId): array
+{
+    return query('SELECT product_name, size, unit_price_cents, quantity FROM order_items WHERE order_id = ? ORDER BY id',
+        [$orderId])->fetchAll();
+}
+
+/** Zahlung bestätigt: Bestellung und Zahlung auf „bezahlt“ setzen. */
+function mark_order_paid(int $orderId, string $providerRef): void
+{
+    $pdo = db();
+    $pdo->beginTransaction();
+    query("UPDATE payments SET status = 'completed', provider_ref = ? WHERE order_id = ?", [$providerRef, $orderId]);
+    query("UPDATE orders SET status = 'paid' WHERE id = ? AND status = 'pending_payment'", [$orderId]);
+    $pdo->commit();
+}
+
+/** Zahlung abgebrochen: Bestellung stornieren und den Bestand zurückbuchen. */
+function cancel_order(int $orderId): void
+{
+    $pdo = db();
+    $pdo->beginTransaction();
+    $changed = query("UPDATE orders SET status = 'cancelled' WHERE id = ? AND status = 'pending_payment'", [$orderId])
+        ->rowCount();
+    if ($changed === 1) {
+        query(
+            'UPDATE product_variants
+                SET stock = stock + (SELECT SUM(quantity) FROM order_items i
+                                      WHERE i.order_id = ? AND i.variant_id = product_variants.id)
+              WHERE id IN (SELECT variant_id FROM order_items WHERE order_id = ?)',
+            [$orderId, $orderId]
+        );
+        query("UPDATE payments SET status = 'failed' WHERE order_id = ?", [$orderId]);
+    }
+    $pdo->commit();
+}

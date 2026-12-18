@@ -113,3 +113,15 @@ h2 { font-size: 1.8rem; margin: 1.6em 0 .6em; }
   .raster { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .karte a { padding: 8px 8px 14px; }
 }
+
+/* Formulare, Tabellen und Kopfzeile (Warenkorb, Konto, Kasse) */
+form .feld { margin-bottom: 14px; max-width: 520px; }
+.feld input { height: 44px; padding: 0 12px; border: 1px solid var(--rand); border-radius: 12px; font: inherit; font-weight: 400; background: #FFFFFF; }
+.feld input:focus { outline: 2px solid var(--akzent); outline-offset: 1px; }
+table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+th, td { padding: 10px 8px; text-align: left; border-bottom: 1px solid var(--rand); vertical-align: middle; }
+td input[type=number] { width: 64px; height: 36px; padding: 0 6px; border: 1px solid var(--rand); border-radius: 8px; font: inherit; }
+td form { display: inline-flex; gap: 6px; align-items: center; margin: 2px 6px 2px 0; }
+.kopf__konto { display: flex; gap: 16px; align-items: center; margin-left: auto; }
+.kopf__konto form { margin: 0; }
+.kopf__konto .btn { min-height: 36px; padding: 0 14px; }

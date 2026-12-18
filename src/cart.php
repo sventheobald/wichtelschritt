@@ -25,7 +25,11 @@ function cart_add(array $query, array $post): array
 }
 
 
-function cart_show(array $query, array $post): string
+/**
+ * Berechnet den Warenkorb mit aktuellen Preisen aus der Datenbank.
+ * Wird von der Warenkorb-Seite und vom Check-out genutzt.
+ */
+function cart_summary(): array
 {
     $cart = $_SESSION['cart'] ?? [];
     $positionen = [];
@@ -42,6 +46,7 @@ function cart_show(array $query, array $post): string
             'name'   => $v['name'],
             'slug'   => $v['slug'],
             'size'   => $v['size'],
+            'price'  => $v['price_cents'],
             'menge'  => $menge,
             'gesamt' => $gesamt,
         ];
@@ -54,7 +59,12 @@ function cart_show(array $query, array $post): string
         $versand = config('shipping_cents');
     }
 
-        return render('cart', ['positionen' => $positionen, 'summe' => $summe, 'versand' => $versand]);
+    return ['positionen' => $positionen, 'summe' => $summe, 'versand' => $versand];
+}
+
+function cart_show(array $query, array $post): string
+{
+    return render('cart', cart_summary());
 }
 
 

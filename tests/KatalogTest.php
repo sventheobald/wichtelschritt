@@ -242,6 +242,83 @@ function test_login_mit_richtigem_passwort(): void
     post('/anmelden', ['csrf_token' => csrf_token(), 'email' => 'test@example.org', 'password' => 'sehrgeheim123']);
     check(($_SESSION['user_id'] ?? null) === $id, 'Nutzer muss angemeldet sein');
 }
+// --- Check-out und Zahlung -----------------------------------------------
+
+/** Legt Ware in den Warenkorb und schickt das Kassenformular ab. */
+function bestellen(string $sku = 'WS-1001-23', int $menge = 1, array $aenderungen = []): array
+{
+    $id = variant_id($sku);
+    post('/warenkorb/hinzufuegen', ['csrf_token' => csrf_token(), 'variant_id' => $id, 'menge' => $menge]);
+    return post('/kasse', $aenderungen + [
+        'csrf_token' => csrf_token(), 'email' => 'gast@example.org', 'name' => 'Erika Muster',
+        'street' => 'Musterweg 1', 'zip' => '12345', 'city' => 'Musterstadt', 'agb' => '1',
+    ]);
+}
+
+function lagerbestand(string $sku): int
+{
+    return (int) query('SELECT stock FROM product_variants WHERE sku = ?', [$sku])->fetchColumn();
+}
+
+function test_gastbestellung_legt_bestellung_an_und_verringert_bestand(): void
+{
+    $r = bestellen('WS-1001-23', 2);
+    check($r['status'] === 303 && str_starts_with($r['headers']['Location'], '/zahlung/'), 'Weiterleitung zur Zahlung');
+    check(lagerbestand('WS-1001-23') === 0, 'Bestand muss um 2 sinken');
+    check(($_SESSION['cart'] ?? []) === [], 'Warenkorb muss danach leer sein');
+}
+
+function test_kasse_prueft_pflichtfelder_und_agb(): void
+{
+    $r = bestellen(aenderungen: ['zip' => '12', 'agb' => '']);
+    contains('fünfstellige Postleitzahl', $r['html']);
+    contains('AGB', $r['html']);
+    check(lagerbestand('WS-1001-23') === 2, 'Ohne gültige Eingaben darf nichts gebucht werden');
+}
+
+function test_button_heisst_zahlungspflichtig_bestellen(): void
+{
+    $id = variant_id('WS-1001-23');
+    post('/warenkorb/hinzufuegen', ['csrf_token' => csrf_token(), 'variant_id' => $id]);
+    contains('Zahlungspflichtig bestellen', get('/kasse')['html']);
+}
+
+function test_zahlung_bestaetigen_setzt_status_bezahlt(): void
+{
+    $orderId = (int) substr(bestellen()['headers']['Location'], strlen('/zahlung/'));
+    post('/zahlung/' . $orderId, ['csrf_token' => csrf_token(), 'aktion' => 'bezahlen']);
+    $order = order_by_id($orderId);
+    check($order['status'] === 'paid' && $order['payment_status'] === 'completed', 'Bestellung muss bezahlt sein');
+    contains('Danke für deine Bestellung', get('/bestellung/' . $orderId)['html']);
+}
+
+function test_zahlung_abbrechen_bucht_bestand_zurueck(): void
+{
+    $orderId = (int) substr(bestellen('WS-1001-23', 2)['headers']['Location'], strlen('/zahlung/'));
+    post('/zahlung/' . $orderId, ['csrf_token' => csrf_token(), 'aktion' => 'abbrechen']);
+    check(order_by_id($orderId)['status'] === 'cancelled', 'Bestellung muss storniert sein');
+    check(lagerbestand('WS-1001-23') === 2, 'Bestand muss zurückgebucht sein');
+}
+
+function test_fremde_bestellung_ist_nicht_sichtbar(): void
+{
+    $orderId = (int) substr(bestellen()['headers']['Location'], strlen('/zahlung/'));
+    $_SESSION = [];   // andere Person, andere Session
+    check(get('/bestellung/' . $orderId)['status'] === 404, 'Fremde Bestellungen dürfen nicht abrufbar sein');
+    check(get('/zahlung/' . $orderId)['status'] === 404);
+}
+
+function test_ueberverkauf_wird_verhindert(): void
+{
+    $id = variant_id('WS-1001-23');
+    post('/warenkorb/hinzufuegen', ['csrf_token' => csrf_token(), 'variant_id' => $id, 'menge' => 2]);
+    query('UPDATE product_variants SET stock = 1 WHERE id = ?', [$id]);   // jemand anderes hat inzwischen gekauft
+    $r = post('/kasse', ['csrf_token' => csrf_token(), 'email' => 'gast@example.org', 'name' => 'Erika Muster',
+        'street' => 'Musterweg 1', 'zip' => '12345', 'city' => 'Musterstadt', 'agb' => '1']);
+    contains('nicht mehr genug auf Lager', $r['html']);
+    check((int) query('SELECT COUNT(*) FROM orders')->fetchColumn() === 0, 'Es darf keine halbe Bestellung entstehen');
+}
+
 // --- Testlauf -------------------------------------------------------------------
 
 $tests = array_filter(get_defined_functions()['user'], fn ($f) => str_starts_with($f, 'test_'));

@@ -35,4 +35,5 @@
 Versand: <?= $versand ? e(format_euro($versand)) : 'kostenlos' ?><br>
 <strong>Gesamt: <?= e(format_euro($summe + $versand)) ?></strong></p>
 <p class="klein">Alle Preise inkl. MwSt.</p>
+<p><a class="btn" href="/kasse">Zur Kasse</a></p>
 <?php endif; ?>
