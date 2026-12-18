@@ -57,6 +57,8 @@ $posten = array_map(fn ($i) => [
     <?php endif; ?>
     <h2 class="h-klein">Lieferadresse</h2>
     <address><?= e($order['ship_name']) ?><br><?= e($order['ship_street']) ?><br><?= e($order['ship_zip']) ?> <?= e($order['ship_city']) ?></address>
+    <p class="klein"><a href="/downloads/agb.pdf" download>AGB als PDF speichern</a> ·
+      <a href="/widerrufsbelehrung">Widerrufsbelehrung</a></p>
     <a class="btn btn--breit" href="/">Weiter einkaufen</a>
   </section>
 </div>

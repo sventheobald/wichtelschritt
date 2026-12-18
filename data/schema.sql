@@ -1,6 +1,7 @@
--- Datenmodell Wichtelschritt (7 Tabellen). Beträge immer als Ganzzahl in Cent.
+-- Datenmodell Wichtelschritt (8 Tabellen). Beträge immer als Ganzzahl in Cent.
 PRAGMA foreign_keys = ON;
 
+DROP TABLE IF EXISTS withdrawals;
 DROP TABLE IF EXISTS payments;
 DROP TABLE IF EXISTS order_items;
 DROP TABLE IF EXISTS orders;
@@ -94,6 +95,15 @@ CREATE TABLE payments (
     status       TEXT NOT NULL DEFAULT 'pending'
                  CHECK (status IN ('pending', 'completed', 'failed', 'refunded')),
     created_at   TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+-- Widerruf über die Website (§ 356a BGB): Eingang mit Datum und Uhrzeit festhalten.
+CREATE TABLE withdrawals (
+    id         INTEGER PRIMARY KEY AUTOINCREMENT,
+    order_id   INTEGER NOT NULL UNIQUE REFERENCES orders (id) ON DELETE CASCADE,
+    email      TEXT NOT NULL,
+    name       TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE INDEX idx_products_category ON products (category_id);

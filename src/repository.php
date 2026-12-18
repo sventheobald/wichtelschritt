@@ -322,8 +322,11 @@ function cancel_order(int $orderId): void
 /** Alle Bestellungen, neueste zuerst (für den Admin-Bereich). */
 function all_orders(): array
 {
-    return query('SELECT o.id, o.created_at, o.email, o.ship_name, o.total_cents, o.status, p.provider
-                    FROM orders o LEFT JOIN payments p ON p.order_id = o.id
+    return query('SELECT o.id, o.created_at, o.email, o.ship_name, o.total_cents, o.status, p.provider,
+                         w.created_at AS widerrufen_am
+                    FROM orders o
+                    LEFT JOIN payments p ON p.order_id = o.id
+                    LEFT JOIN withdrawals w ON w.order_id = o.id
                    ORDER BY o.id DESC')->fetchAll();
 }
 
@@ -419,4 +422,16 @@ function attach_quick_add(array $products): array
         }
     }
     return $products;
+}
+
+// --- Widerruf (§ 356a BGB) ---------------------------------------------------
+
+function create_withdrawal(int $orderId, string $email, string $name): void
+{
+    query('INSERT INTO withdrawals (order_id, email, name) VALUES (?, ?, ?)', [$orderId, $email, $name]);
+}
+
+function withdrawal_by_order(int $orderId): ?array
+{
+    return query('SELECT * FROM withdrawals WHERE order_id = ?', [$orderId])->fetch() ?: null;
 }

@@ -14,6 +14,7 @@ require_once __DIR__ . '/cart.php';
 require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/checkout.php';
 require_once __DIR__ . '/admin.php';
+require_once __DIR__ . '/legal.php';
 
 
 final class NotFound extends Exception {}
@@ -50,6 +51,10 @@ function handle_request(string $method, string $path, array $query = [], array $
         ['GET',  '#^/zahlung/(\d+)$#',           'payment_page'],
         ['POST', '#^/zahlung/(\d+)$#',           'payment_submit'],
         ['GET',  '#^/bestellung/(\d+)$#',        'order_confirmation'],
+        ['GET',  '#^/(impressum|datenschutz|agb|widerrufsbelehrung|versand)$#', 'legal_page'],
+        ['GET',  '#^/widerruf$#',                'withdrawal_form'],
+        ['POST', '#^/widerruf$#',                'withdrawal_review'],
+        ['POST', '#^/widerruf/bestaetigen$#',    'withdrawal_submit'],
         ['GET',  '#^/admin$#',                   'admin_orders'],
         ['POST', '#^/admin/bestellung/(\d+)/versendet$#', 'admin_ship'],
         ['POST', '#^/admin/bestellung/(\d+)/bezahlt$#', 'admin_paid'],

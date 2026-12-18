@@ -51,10 +51,15 @@
 <footer class="fuss">
   <div class="wrap fuss__inner">
     <span>© Wichtelschritt · fiktiver Demo-Shop, keine echten Bestellungen</span>
-    <nav aria-label="Rechtliches"><a href="#">Impressum</a> <a href="#">Datenschutz</a> <a href="#">Widerrufsbelehrung</a></nav>
+    <nav aria-label="Rechtliches">
+      <a href="/impressum">Impressum</a> <a href="/datenschutz">Datenschutz</a> <a href="/agb">AGB</a>
+      <a href="/widerrufsbelehrung">Widerrufsbelehrung</a> <a href="/versand">Versand und Zahlung</a>
+    </nav>
+    <a class="widerrufknopf" href="/widerruf">Vertrag widerrufen</a>
   </div>
 </footer>
 <div class="meldung" role="status" aria-live="polite" hidden></div>
 <script src="/js/warenkorb.js" defer></script>
+<script src="/js/drucken.js" defer></script>
 </body>
 </html>

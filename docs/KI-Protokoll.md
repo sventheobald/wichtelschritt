@@ -48,6 +48,7 @@ GPT-6.3 Astra für Produktbilder und Logo.
 | 18.12.2026 | Weitere Zahlarten | Auswahl PayPal, Kreditkarte, Rechnung, Vorkasse (alle simuliert, keine Zahlungsdaten); Rechnung und Vorkasse ohne Zahlungsseite, Zahlungseingang im Admin-Bereich; Spaltenfehler in der Admin-Tabelle behoben; durch Claude | Anforderung gestellt; Entscheidung, kein echtes PayPal anzubinden | 48 von 48 Tests bestanden | |
 | 18.12.2026 | Empfehlungen im Warenkorb | „Kunden kauften auch“ aus bezahlten Bestellungen, sonst „Passt dazu“ (Zubehör), im leeren Warenkorb „Aktuelle Angebote“; Zubehör direkt hinzufügbar; durch Claude | Anforderung gestellt (Upselling) | 51 von 51 Tests bestanden | |
 | 18.12.2026 | Kaufablauf korrigiert | Zahlart nicht mehr auf der Adressseite: Adresse wird in der Session gemerkt, Zahlart, AGB und „Zahlungspflichtig bestellen“ auf eigener Seite /kasse/zahlung; Bestellung entsteht erst dort; durch Claude | Logikfehler im Ablauf selbst entdeckt und Korrektur verlangt | 52 von 52 Tests bestanden, Ablauf im Browser geprüft | |
+| 18.12.2026 | Rechtstexte und Widerrufsbutton | Impressum (§ 5 DDG), Datenschutzerklärung passend zum Code, AGB, Widerrufsbelehrung mit Muster-Formular, Versand und Zahlung; alles mit fiktiven Firmendaten und Demo-Hinweis; Widerrufsfunktion „Vertrag widerrufen“ nach § 356a BGB (seit 19.06.2026) in zwei Schritten mit Eingangsbestätigung, neue Tabelle withdrawals; Druckansicht und PDFs; durch Claude | Idee, Rechtstexte bereitzustellen; Entscheidung für fiktive Firmendaten | 55 von 55 Tests bestanden | |
 
 ## Was nicht auf Anhieb stimmte
 

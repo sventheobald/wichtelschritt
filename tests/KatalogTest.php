@@ -489,6 +489,49 @@ function test_angebot_nennt_niedrigsten_preis_der_letzten_30_tage(): void
     contains('(−17 %)', $html);
 }
 
+// --- Rechtstexte und Widerruf ------------------------------------------------
+
+function test_rechtsseiten_sind_erreichbar_und_verlinkt(): void
+{
+    foreach (['impressum' => '§ 5 DDG', 'datenschutz' => 'Art. 15 DSGVO', 'agb' => 'Zahlungspflichtig bestellen',
+              'widerrufsbelehrung' => 'Muster-Widerrufsformular', 'versand' => 'Lieferzeit'] as $seite => $text) {
+        $r = get('/' . $seite);
+        check($r['status'] === 200, "/$seite muss erreichbar sein");
+        contains($text, $r['html']);
+        contains('fiktiven Demo-Shop', $r['html']);
+    }
+    $start = get('/')['html'];
+    contains('href="/impressum"', $start);
+    contains('Vertrag widerrufen', $start);   // Widerrufsbutton auf jeder Seite (§ 356a BGB)
+}
+
+function test_widerruf_in_zwei_schritten_mit_eingangsbestaetigung(): void
+{
+    $orderId = (int) substr(bestellen()['headers']['Location'], strlen('/zahlung/'));
+    $daten = ['csrf_token' => csrf_token(), 'bestellung' => (string) $orderId,
+              'email' => 'GAST@example.org', 'name' => 'Erika Muster'];
+
+    contains('Widerruf bestätigen', post('/widerruf', $daten)['html']);
+    check(withdrawal_by_order($orderId) === null, 'Schritt 1 allein speichert noch nichts');
+
+    $html = post('/widerruf/bestaetigen', $daten)['html'];
+    contains('Widerruf eingegangen', $html);
+    check(withdrawal_by_order($orderId) !== null, 'Widerruf muss gespeichert sein');
+    contains('bereits ein Widerruf', post('/widerruf', $daten)['html']);
+}
+
+function test_widerruf_verraet_keine_fremden_bestellungen(): void
+{
+    $orderId = (int) substr(bestellen()['headers']['Location'], strlen('/zahlung/'));
+    $falsch = post('/widerruf', ['csrf_token' => csrf_token(), 'bestellung' => (string) $orderId,
+                                 'email' => 'jemand@example.org', 'name' => 'X'])['html'];
+    $unbekannt = post('/widerruf', ['csrf_token' => csrf_token(), 'bestellung' => '999',
+                                    'email' => 'gast@example.org', 'name' => 'X'])['html'];
+    contains('keine Bestellung mit dieser Nummer', $falsch);
+    contains('keine Bestellung mit dieser Nummer', $unbekannt);
+    check(!str_contains($falsch, 'Widerruf bestätigen'));
+}
+
 // --- Testlauf -------------------------------------------------------------------
 
 $tests = array_filter(get_defined_functions()['user'], fn ($f) => str_starts_with($f, 'test_'));

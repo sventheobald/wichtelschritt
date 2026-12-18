@@ -21,6 +21,7 @@ $statusText = ['pending_payment' => 'Zahlung offen', 'paid' => 'Bezahlt',
       <td><?= e(ZAHLARTEN[$o['provider']]['name'] ?? '–') ?></td>
       <td>
         <?= e($statusText[$o['status']] ?? $o['status']) ?>
+        <?php if ($o['widerrufen_am']): ?><br><span class="status status--aus">Widerrufen am <?= e(format_datetime($o['widerrufen_am'])) ?></span><?php endif; ?>
         <?php if ($o['status'] === 'paid'): ?>
           <form method="post" action="/admin/bestellung/<?= (int) $o['id'] ?>/versendet">
             <?= csrf_field() ?>

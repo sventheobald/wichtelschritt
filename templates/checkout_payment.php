@@ -44,7 +44,7 @@
     </dl>
     <p class="klein">inkl. MwSt.</p>
     <label class="haken"><input type="checkbox" name="agb" value="1" required>
-      <span>Ich habe die <a href="#">AGB</a> und die <a href="#">Widerrufsbelehrung</a> gelesen.</span></label>
+      <span>Ich habe die <a href="/agb" target="_blank" rel="noopener">AGB</a> und die <a href="/widerrufsbelehrung" target="_blank" rel="noopener">Widerrufsbelehrung</a> gelesen.</span></label>
     <button class="btn btn--breit" type="submit">Zahlungspflichtig bestellen</button>
     <a class="weiter" href="/kasse">← Zurück zur Adresse</a>
   </aside>
