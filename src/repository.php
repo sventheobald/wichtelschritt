@@ -250,8 +250,9 @@ function create_order(array $kunde, array $positionen, int $totalCents): int
             );
         }
 
+        // Gespeichert wird nur die Zahlart, nie Zahlungsdaten.
         query('INSERT INTO payments (order_id, provider, amount_cents) VALUES (?, ?, ?)',
-            [$orderId, 'paypal_simulation', $totalCents]);
+            [$orderId, $kunde['zahlart'], $totalCents]);
 
         $pdo->commit();
         return $orderId;
@@ -264,7 +265,7 @@ function create_order(array $kunde, array $positionen, int $totalCents): int
 function order_by_id(int $id): ?array
 {
     return query(
-        'SELECT o.*, p.status AS payment_status, p.provider_ref
+        'SELECT o.*, p.status AS payment_status, p.provider, p.provider_ref
            FROM orders o LEFT JOIN payments p ON p.order_id = o.id
           WHERE o.id = ?',
         [$id]
@@ -280,6 +281,12 @@ function order_items(int $orderId): array
                     LEFT JOIN products p ON p.id = v.product_id
                    WHERE i.order_id = ? ORDER BY i.id',
         [$orderId])->fetchAll();
+}
+
+/** Zahlungseingang für Rechnung oder Vorkasse, vom Admin bestätigt. */
+function mark_payment_received(int $orderId): void
+{
+    mark_order_paid($orderId, 'EINGANG-' . date('Ymd'));
 }
 
 /** Zahlung bestätigt: Bestellung und Zahlung auf „bezahlt“ setzen. */
@@ -315,8 +322,9 @@ function cancel_order(int $orderId): void
 /** Alle Bestellungen, neueste zuerst (für den Admin-Bereich). */
 function all_orders(): array
 {
-    return query('SELECT id, created_at, email, ship_name, total_cents, status FROM orders ORDER BY id DESC')
-        ->fetchAll();
+    return query('SELECT o.id, o.created_at, o.email, o.ship_name, o.total_cents, o.status, p.provider
+                    FROM orders o LEFT JOIN payments p ON p.order_id = o.id
+                   ORDER BY o.id DESC')->fetchAll();
 }
 
 /** Markiert eine bezahlte Bestellung als versendet. */

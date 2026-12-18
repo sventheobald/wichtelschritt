@@ -10,20 +10,26 @@ $statusText = ['pending_payment' => 'Zahlung offen', 'paid' => 'Bezahlt',
 <?php else: ?>
 <div class="scroll">
 <table>
-  <thead><tr><th>Nr.</th><th>Datum</th><th>Kunde</th><th>Betrag</th><th>Status</th></tr></thead>
+  <thead><tr><th>Nr.</th><th>Datum</th><th>Kunde</th><th>Betrag</th><th>Zahlart</th><th>Status</th></tr></thead>
   <tbody>
   <?php foreach ($orders as $o): ?>
     <tr>
       <td><?= (int) $o['id'] ?></td>
-      <?= e(format_datetime($o['created_at'])) ?>
+      <td><?= e(format_datetime($o['created_at'])) ?></td>
       <td><?= e($o['ship_name']) ?><br><span class="klein"><?= e($o['email']) ?></span></td>
       <td><?= e(format_euro($o['total_cents'])) ?></td>
+      <td><?= e(ZAHLARTEN[$o['provider']]['name'] ?? '–') ?></td>
       <td>
         <?= e($statusText[$o['status']] ?? $o['status']) ?>
         <?php if ($o['status'] === 'paid'): ?>
           <form method="post" action="/admin/bestellung/<?= (int) $o['id'] ?>/versendet">
             <?= csrf_field() ?>
             <button class="btn btn--rand" type="submit">Als versendet markieren</button>
+          </form>
+        <?php elseif ($o['status'] === 'pending_payment' && !(ZAHLARTEN[$o['provider']]['online'] ?? true)): ?>
+          <form method="post" action="/admin/bestellung/<?= (int) $o['id'] ?>/bezahlt">
+            <?= csrf_field() ?>
+            <button class="btn btn--rand" type="submit">Zahlung eingegangen</button>
           </form>
         <?php endif; ?>
       </td>

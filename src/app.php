@@ -50,6 +50,7 @@ function handle_request(string $method, string $path, array $query = [], array $
         ['GET',  '#^/bestellung/(\d+)$#',        'order_confirmation'],
         ['GET',  '#^/admin$#',                   'admin_orders'],
         ['POST', '#^/admin/bestellung/(\d+)/versendet$#', 'admin_ship'],
+        ['POST', '#^/admin/bestellung/(\d+)/bezahlt$#', 'admin_paid'],
         ['GET',  '#^/admin/bestand$#',           'admin_stock'],
         ['POST', '#^/admin/bestand$#',           'admin_stock_update'],
     ];

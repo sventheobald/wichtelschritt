@@ -262,6 +262,7 @@ function bestellen(string $sku = 'WS-1001-23', int $menge = 1, array $aenderunge
     return post('/kasse', $aenderungen + [
         'csrf_token' => csrf_token(), 'email' => 'gast@example.org', 'name' => 'Erika Muster',
         'street' => 'Musterweg 1', 'zip' => '12345', 'city' => 'Musterstadt', 'agb' => '1',
+        'zahlart' => 'paypal',
     ]);
 }
 
@@ -302,6 +303,26 @@ function test_zahlung_bestaetigen_setzt_status_bezahlt(): void
     contains('Danke für deine Bestellung', get('/bestellung/' . $orderId)['html']);
 }
 
+function test_vorkasse_geht_direkt_zur_bestaetigung_und_admin_bucht_eingang(): void
+{
+    $r = bestellen('WS-1001-23', 1, ['zahlart' => 'vorkasse']);
+    check(str_starts_with($r['headers']['Location'], '/bestellung/'), 'Vorkasse braucht keine Zahlungsseite');
+    $orderId = (int) substr($r['headers']['Location'], strlen('/bestellung/'));
+    contains('Verwendungszweck', get('/bestellung/' . $orderId)['html']);
+    check(get('/zahlung/' . $orderId)['status'] === 303, 'Zahlungsseite leitet bei Vorkasse um');
+
+    als_admin_anmelden();
+    post('/admin/bestellung/' . $orderId . '/bezahlt', ['csrf_token' => csrf_token()]);
+    check(order_by_id($orderId)['status'] === 'paid', 'Zahlungseingang muss die Bestellung auf bezahlt setzen');
+}
+
+function test_unbekannte_zahlart_wird_abgelehnt(): void
+{
+    $r = bestellen('WS-1001-23', 1, ['zahlart' => 'bitcoin']);
+    check($r['status'] === 200, 'Formular wird erneut angezeigt');
+    contains('Bitte wähle eine Zahlart.', $r['html']);
+}
+
 function test_zahlung_abbrechen_bucht_bestand_zurueck(): void
 {
     $orderId = (int) substr(bestellen('WS-1001-23', 2)['headers']['Location'], strlen('/zahlung/'));
@@ -324,7 +345,7 @@ function test_ueberverkauf_wird_verhindert(): void
     post('/warenkorb/hinzufuegen', ['csrf_token' => csrf_token(), 'variant_id' => $id, 'menge' => 2]);
     query('UPDATE product_variants SET stock = 1 WHERE id = ?', [$id]);   // jemand anderes hat inzwischen gekauft
     $r = post('/kasse', ['csrf_token' => csrf_token(), 'email' => 'gast@example.org', 'name' => 'Erika Muster',
-        'street' => 'Musterweg 1', 'zip' => '12345', 'city' => 'Musterstadt', 'agb' => '1']);
+        'street' => 'Musterweg 1', 'zip' => '12345', 'city' => 'Musterstadt', 'agb' => '1', 'zahlart' => 'paypal']);
     contains('nicht mehr genug auf Lager', $r['html']);
     check((int) query('SELECT COUNT(*) FROM orders')->fetchColumn() === 0, 'Es darf keine halbe Bestellung entstehen');
 }

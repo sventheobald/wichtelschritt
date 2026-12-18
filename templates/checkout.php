@@ -35,10 +35,16 @@
 
     <section class="box">
       <h2 class="h-klein">Zahlungsart</h2>
-      <div class="zahlart">
-        <span class="zahlart__punkt" aria-hidden="true"></span>
-        <div><strong>PayPal</strong><br><span class="klein">Simulation, es wird kein Geld bewegt</span></div>
-      </div>
+      <fieldset class="zahlarten">
+        <legend class="sr">Zahlart wählen</legend>
+        <?php foreach (ZAHLARTEN as $schluessel => $z): ?>
+        <label class="zahlart">
+          <input type="radio" name="zahlart" value="<?= e($schluessel) ?>"<?= $daten['zahlart'] === $schluessel ? ' checked' : '' ?> required>
+          <span><strong><?= e($z['name']) ?></strong><br><span class="klein"><?= e($z['hinweis']) ?></span></span>
+        </label>
+        <?php endforeach; ?>
+      </fieldset>
+      <p class="klein">Demo-Shop: Es wird kein Geld bewegt und es werden keine Zahlungsdaten abgefragt.</p>
     </section>
   </div>
 

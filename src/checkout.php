@@ -13,6 +13,18 @@
 
 const CHECKOUT_FIELDS = ['email', 'name', 'street', 'zip', 'city'];
 
+/**
+ * Zahlarten der Demo. 'online' heißt: Die Kundschaft bestätigt die Zahlung sofort
+ * (bei echtem Betrieb auf der Seite des Zahlungsdienstleisters). Rechnung und Vorkasse
+ * werden erst bezahlt, wenn das Geld eingeht; das markiert der Admin-Bereich.
+ */
+const ZAHLARTEN = [
+    'paypal'   => ['name' => 'PayPal',              'hinweis' => 'Weiterleitung zu PayPal (simuliert)',            'online' => true],
+    'karte'    => ['name' => 'Kreditkarte',         'hinweis' => 'Visa, Mastercard (simuliert, keine Kartendaten)', 'online' => true],
+    'rechnung' => ['name' => 'Rechnung',            'hinweis' => 'Zahlbar innerhalb von 14 Tagen nach Erhalt',      'online' => false],
+    'vorkasse' => ['name' => 'Vorkasse',            'hinweis' => 'Überweisung, Versand nach Zahlungseingang',       'online' => false],
+];
+
 function checkout_form(array $query, array $post): array|string
 {
     $warenkorb = cart_summary();
@@ -27,6 +39,7 @@ function checkout_form(array $query, array $post): array|string
         $daten['email'] = $user['email'];
         $daten['name'] = $user['name'];
     }
+    $daten['zahlart'] = 'paypal';
     return render('checkout', $warenkorb + ['daten' => $daten, 'errors' => []]);
 }
 
@@ -45,6 +58,7 @@ function checkout(array $query, array $post): array|string
         $daten[$feld] = param($post, $feld, 200);
     }
     $daten['email'] = mb_strtolower($daten['email']);
+    $daten['zahlart'] = (string) ($post['zahlart'] ?? '');
 
     $errors = [];
     if (filter_var($daten['email'], FILTER_VALIDATE_EMAIL) === false) {
@@ -55,6 +69,10 @@ function checkout(array $query, array $post): array|string
     }
     if (!preg_match('/^\d{5}$/', $daten['zip'])) {
         $errors[] = 'Bitte gib eine fünfstellige Postleitzahl ein.';
+    }
+    if (!isset(ZAHLARTEN[$daten['zahlart']])) {
+        $errors[] = 'Bitte wähle eine Zahlart.';
+        $daten['zahlart'] = 'paypal';
     }
     if (($post['agb'] ?? '') !== '1') {
         $errors[] = 'Bitte bestätige die AGB und die Widerrufsbelehrung.';
@@ -74,7 +92,10 @@ function checkout(array $query, array $post): array|string
     // Die Bestellung gehört zu dieser Session; nur sie darf Zahlung und Bestätigung sehen.
     $_SESSION['orders'][] = $orderId;
     $_SESSION['cart'] = [];
-    return [303, ['Location' => '/zahlung/' . $orderId], ''];
+
+    // Online-Zahlarten gehen zur Zahlungsseite, Rechnung und Vorkasse direkt zur Bestätigung.
+    $ziel = ZAHLARTEN[$daten['zahlart']]['online'] ? '/zahlung/' : '/bestellung/';
+    return [303, ['Location' => $ziel . $orderId], ''];
 }
 
 /** Liefert die Bestellung nur, wenn sie zu dieser Session gehört; sonst 404. */
@@ -90,10 +111,11 @@ function own_order(string $id): array
 function payment_page(array $query, array $post, string $id): array|string
 {
     $order = own_order($id);
-    if ($order['status'] !== 'pending_payment') {
+    $zahlart = ZAHLARTEN[$order['provider']] ?? null;
+    if ($order['status'] !== 'pending_payment' || !($zahlart['online'] ?? false)) {
         return [303, ['Location' => '/bestellung/' . $order['id']], ''];
     }
-    return render('payment', ['order' => $order]);
+    return render('payment', ['order' => $order, 'zahlart' => $zahlart, 'art' => $order['provider']]);
 }
 
 function payment_submit(array $query, array $post, string $id): array
@@ -102,7 +124,8 @@ function payment_submit(array $query, array $post, string $id): array
         return [400, [], 'Ungültige Anfrage'];
     }
     $order = own_order($id);
-    if ($order['status'] === 'pending_payment') {
+    $online = ZAHLARTEN[$order['provider']]['online'] ?? false;
+    if ($order['status'] === 'pending_payment' && $online) {
         if (($post['aktion'] ?? '') === 'bezahlen') {
             mark_order_paid($order['id'], 'SIM-' . strtoupper(bin2hex(random_bytes(6))));
         } else {
@@ -115,5 +138,6 @@ function payment_submit(array $query, array $post, string $id): array
 function order_confirmation(array $query, array $post, string $id): string
 {
     $order = own_order($id);
-    return render('order', ['order' => $order, 'items' => order_items($order['id'])]);
+    return render('order', ['order' => $order, 'items' => order_items($order['id']),
+                            'zahlart' => ZAHLARTEN[$order['provider']] ?? null]);
 }

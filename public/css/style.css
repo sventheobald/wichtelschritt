@@ -328,3 +328,10 @@ address { margin-bottom: 18px; font-style: normal; line-height: 1.6; }
 .mitte h1 { font-size: 1.8rem; margin: .2em 0; }
 .bestellung .mini { padding-bottom: 0; border-bottom: 0; }
 @media (max-width: 640px) { .warenkorb__zahl { top: 2px; right: 2px; } }
+
+/* Zahlarten als auswählbare Karten */
+.zahlarten { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin: 0 0 8px; padding: 0; border: 0; }
+.zahlart { display: flex; gap: 12px; align-items: flex-start; padding: 14px; border: 1px solid var(--rand); border-radius: 14px; background: var(--flaeche); cursor: pointer; }
+.zahlart:hover { border-color: var(--akzent); }
+.zahlart:has(input:checked) { border: 2px solid var(--akzent); background: var(--pfirsich); padding: 13px; }
+.zahlart input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--akzent); }

@@ -1,7 +1,7 @@
 <?php
 $title = 'Bestellung ' . $order['id'];
 [$statusText, $statusKlasse] = [
-    'pending_payment' => ['Zahlung offen', 'status--offen'],
+    'pending_payment' => ['Zahlung offen', 'status--offen'],  // bei Rechnung und Vorkasse normal
     'paid'            => ['Bezahlt, wird verpackt', 'status--ok'],
     'shipped'         => ['Versendet', 'status--ok'],
     'cancelled'       => ['Storniert', 'status--aus'],
@@ -18,6 +18,10 @@ $posten = array_map(fn ($i) => [
   <div class="ergebnis ergebnis--aus" aria-hidden="true">×</div>
   <h1>Bestellung storniert</h1>
   <p class="lead">Die Zahlung wurde abgebrochen. Es wurde nichts berechnet, die Ware ist wieder freigegeben.</p>
+  <?php elseif ($order['status'] === 'pending_payment' && !($zahlart['online'] ?? true)): ?>
+  <div class="ergebnis" aria-hidden="true">✓</div>
+  <h1>Danke für deine Bestellung!</h1>
+  <p class="lead">Eine Bestätigung geht an <?= e($order['email']) ?>. Im Demo-Shop wird keine E-Mail verschickt.</p>
   <?php elseif ($order['status'] === 'pending_payment'): ?>
   <h1>Bestellung <?= (int) $order['id'] ?></h1>
   <p class="lead">Die Zahlung steht noch aus.</p>
@@ -40,6 +44,17 @@ $posten = array_map(fn ($i) => [
     </dl>
   </section>
   <section class="box">
+    <?php if ($zahlart): ?>
+    <h2 class="h-klein">Zahlart</h2>
+    <p><?= e($zahlart['name']) ?></p>
+    <?php if ($order['status'] === 'pending_payment' && $order['provider'] === 'vorkasse'): ?>
+    <div class="hinweis klein">Bitte überweise <strong><?= e(format_euro($order['total_cents'])) ?></strong>
+      mit dem Verwendungszweck <strong>WS-<?= (int) $order['id'] ?></strong>.
+      Die Bankverbindung stünde hier; der Demo-Shop nennt bewusst keine.</div>
+    <?php elseif ($order['status'] === 'pending_payment' && $order['provider'] === 'rechnung'): ?>
+    <div class="hinweis klein">Die Rechnung liegt dem Paket bei. Zahlbar innerhalb von 14 Tagen.</div>
+    <?php endif; ?>
+    <?php endif; ?>
     <h2 class="h-klein">Lieferadresse</h2>
     <address><?= e($order['ship_name']) ?><br><?= e($order['ship_street']) ?><br><?= e($order['ship_zip']) ?> <?= e($order['ship_city']) ?></address>
     <a class="btn btn--breit" href="/">Weiter einkaufen</a>

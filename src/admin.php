@@ -23,6 +23,19 @@ function admin_ship(array $query, array $post, string $id): array
     return [303, ['Location' => '/admin'], ''];
 }
 
+function admin_paid(array $query, array $post, string $id): array
+{
+    $kein_zugriff = require_admin();
+    if ($kein_zugriff !== null) {
+        return $kein_zugriff;
+    }
+    if (!csrf_valid($post)) {
+        return [400, [], 'Ungültige Anfrage'];
+    }
+    mark_payment_received((int) $id);
+    return [303, ['Location' => '/admin'], ''];
+}
+
 function admin_stock(array $query, array $post): array|string
 {
     $kein_zugriff = require_admin();
