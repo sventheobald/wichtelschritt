@@ -27,6 +27,9 @@ Zugriff auf den Projektordner und einem gemeinsamen Konzept-Dokument.
 | 15.12.2026 | Form des Projektberichts | Claude: Umstellung von Ich-Form auf dritte Person laut Prüfungsleitfaden; Formulierungen wie „laut README“ direkt gefasst; Zählfehler „drei Ansätze“ zu „vier“ korrigiert | Auftrag zur reinen Formänderung; Inhalt unverändert | Änderungen selbst gegengelesen | |
 | 15.12.2026 | Prüfung der Vorgaben | Prüfungsleitfaden, Aufgabenstellung und Mitschriften zweier Sprechstunden ausgewertet: Ich-Form vermeiden, Abgabe als PDF über myCampus, Code im Anhang oder als öffentlicher GitHub-Link, Python laut Tutor unerwünscht bzw. nur nach Rückfrage | Entscheidung: kein Python, Umstellung auf PHP | Aussagen in den Mitschriften selbst nachgelesen | |
 | 15.12.2026 | Umstellung auf PHP | Katalog von Python/Flask nach PHP 8 ohne Framework übertragen: Front Controller, Repository mit PDO, Templates mit Maskierung, CSRF-Hilfen, eigener kleiner Testlauf mit 22 Tests | PHP gewählt (Standard der Aufgabenstellung); PHP selbst per Homebrew installiert | Alle 22 Tests bestanden; Seiten im Browser geprüft | |
+| 17.12.2026 | Git und GitHub | Anleitung zu Repository, Branches, Commit, Push und Zusammenführen in VS Code; Hinweis, dass der übergeordnete Ordner „Studium“ ein fremdes Repository enthält | Eigenes Repository „wichtelschritt“ auf GitHub angelegt; Arbeit in Feature-Branches, dann Zusammenführen in main | Stand von main und GitHub verglichen | |
+| 17.12.2026 | Warenkorb (UC06) – Eigenleistung | Gerüste mit TODOs, Erklärungen (Session, Arrays, foreach, ??, CSRF), Korrektur meiner Fehler | Funktionen cart_add, cart_show, cart_update, variant_by_id und variants_by_ids selbst geschrieben; Menge auf Bestand begrenzt; Versand ab 50 € frei | Im Browser durchgeklickt (Hinzufügen, Ändern, Entfernen, Versandgrenze) | |
+| 18.12.2026 | Tests für den Warenkorb | Hilfsfunktionen post() und variant_id(), erster Test als Beispiel, Hilfe beim dritten Test | Test ohne CSRF-Token selbst geschrieben (nach Korrektur) | 25 von 25 Tests bestanden | |
 
 ## Was nicht auf Anhieb stimmte
 
@@ -40,6 +43,8 @@ Beobachtungen als Grundlage für die eigene Reflexion:
 - Rechtliche Aussagen stützen sich auf verlinkte Quellen. Die KI ersetzt keine Rechtsberatung.
 - Die KI hat zuerst Python empfohlen, ohne die Vorgaben des Tutors aus den Sprechstunden zu kennen. Erst die Mitschriften zeigten, dass Python unerwünscht ist; das kostete eine Umstellung.
 - Bei der Übertragung nach PHP war ein Fehler in der Größenanzeige („Gr. 19–24“): PHP las den Gedankenstrich als Teil des Variablennamens. Der Test zur Größenanzeige hat das aufgedeckt.
+- Meine eigenen Fehler beim Warenkorb, die die KI erklärt hat: Code außerhalb einer Funktion (wäre bei jedem Seitenaufruf gelaufen), eine Funktion innerhalb einer anderen Funktion, eine Route in der falschen Datei, fehlende Klammern bei `??` und `+`, Verwechslung von gesendeten Werten und Rückgabewert im Test.
+- Die KI hat eine Anleitung für VS Code gegeben, während ein zweites, fremdes Repository („Studium“) geöffnet war; erst ein Screenshot zeigte das. Ohne Nachfrage wäre beinahe im falschen Repository committet worden.
 
 ## Noch selbst zu prüfen
 
