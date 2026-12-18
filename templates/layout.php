@@ -24,7 +24,14 @@
       <input id="q" name="q" type="search" placeholder="Schuhe suchen" value="<?= e($q) ?>" maxlength="100">
     </form>
     <a href="/warenkorb">Warenkorb (<?= array_sum($_SESSION['cart'] ?? []) ?>)</a>
-    <a href="/registrieren">Konto anlegen</a>
+    <?php if (isset($_SESSION['user_id'])): ?>
+      <form method="post" action="/abmelden">
+        <?= csrf_field() ?>
+        <button class="btn btn--rand" type="submit">Abmelden</button>
+      </form>
+    <?php else: ?>
+      <a href="/anmelden">Anmelden</a>
+    <?php endif; ?>
     <?php /* Warenkorb und Anmelden folgen in den nächsten Bauabschnitten (UC06–UC08). */ ?>
   </div>
 </header>

@@ -39,6 +39,41 @@ function register(array $query, array $post): array|string
     return [303, ['Location' => '/'], ''];
 }
 
+function login_form(array $query, array $post): string
+{
+    return render('login', ['error' => '', 'email' => '']);
+}
+
+function login(array $query, array $post): array|string
+{
+    if (!csrf_valid($post)) {
+        return [400, [], 'Ungültige Anfrage'];
+    }
+    $email = mb_strtolower(param($post, 'email', 200));
+    $password = is_string($post['password'] ?? null) ? $post['password'] : '';
+
+    $user = user_by_email($email);
+    if ($user === null || !password_verify($password, $user['password_hash'])) {
+        return render('login', ['error' => 'E-Mail oder Passwort ist falsch.', 'email' => $email]);
+    }
+
+    login_user($user['id']);
+    return [303, ['Location' => '/'], ''];
+}
+
+function logout(array $query, array $post): array
+{
+    if (!csrf_valid($post)) {
+        return [400, [], 'Ungültige Anfrage'];
+    }
+    unset($_SESSION['user_id']);
+    if (session_status() === PHP_SESSION_ACTIVE) {
+        session_regenerate_id(true);
+    }
+    return [303, ['Location' => '/'], ''];
+}
+
+
 /** Meldet einen Nutzer an. Die neue Session-ID schützt vor Session-Fixation. */
 function login_user(int $userId): void
 {

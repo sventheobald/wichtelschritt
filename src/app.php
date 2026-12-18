@@ -37,6 +37,9 @@ function handle_request(string $method, string $path, array $query = [], array $
         ['GET', '#^/warenkorb$#',                 'cart_show'],
         ['GET',  '#^/registrieren$#',            'register_form'],
         ['POST', '#^/registrieren$#',            'register'],
+        ['GET',  '#^/anmelden$#',                'login_form'],
+        ['POST', '#^/anmelden$#',                'login'],
+        ['POST', '#^/abmelden$#',                'logout'],
     ];
 
     try {
