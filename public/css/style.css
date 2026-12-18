@@ -268,3 +268,63 @@ td form { display: inline-flex; gap: 6px; align-items: center; margin: 2px 6px 2
 .summe { column-gap: 0; }
 .summe dt, .summe dd { padding-right: 0; }
 .summe dt.summe__gesamt { padding-right: 12px; }
+
+/* Kaufablauf: Schritte, Kasse, Zahlung, Bestätigung */
+.schritte { display: flex; gap: 8px; margin: 28px 0 8px; padding: 0; list-style: none; counter-reset: none; font-size: .85rem; font-weight: 600; color: var(--leise); }
+.schritte li { display: flex; flex: 1; align-items: center; gap: 8px; }
+.schritte li:not(:last-child)::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: var(--rand); }
+.schritte--fertig:not(:last-child)::after { background: var(--akzent) !important; }
+.schritte__punkt { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 28px; height: 28px; border: 2px solid var(--rand); border-radius: 999px; background: var(--flaeche); font-size: .8rem; }
+.schritte--fertig .schritte__punkt, .schritte--jetzt .schritte__punkt { border-color: var(--akzent); }
+.schritte--fertig .schritte__punkt { background: var(--akzent); color: #FFFFFF; }
+.schritte--jetzt { color: var(--akzent); }
+
+.box { padding: 22px; background: var(--flaeche); border: 1px solid var(--linie); border-radius: var(--radius); }
+.box > .h-klein:first-child { margin-top: 0; }
+.kasse { display: flex; flex-direction: column; gap: 14px; }
+.kasse .feld { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+.kasse .feld input { width: 100%; }
+.felder-reihe { display: grid; grid-template-columns: 120px 1fr; gap: 12px; }
+.zahlart { display: flex; align-items: center; gap: 14px; padding: 14px; border: 2px solid var(--akzent); border-radius: 14px; background: var(--pfirsich); }
+.zahlart__punkt { flex: none; width: 20px; height: 20px; border: 6px solid var(--akzent); border-radius: 999px; background: #FFFFFF; }
+.fehlerbox { margin: 12px 0 18px; padding: 14px 18px; border: 1px solid #F4B4AE; border-radius: 16px; background: #FDECEC; color: #7A1E15; }
+.fehlerbox ul { margin: 6px 0 0; padding-left: 20px; }
+.haken { display: flex; gap: 10px; align-items: flex-start; font-size: .9rem; }
+.haken input { flex: none; width: 20px; height: 20px; margin-top: 2px; accent-color: var(--akzent); }
+
+.mini { display: flex; flex-direction: column; gap: 12px; margin: 0; padding: 0 0 14px; border-bottom: 1px solid var(--linie); list-style: none; }
+.mini li { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: 12px; align-items: center; }
+.mini__bild { position: relative; display: flex; width: 64px; height: 48px; border-radius: 10px; background: var(--grund); }
+.mini__bild img { width: 100%; height: 100%; padding: 4px; object-fit: contain; mix-blend-mode: multiply; }
+.mini__menge { position: absolute; top: -6px; right: -6px; min-width: 20px; height: 20px; border-radius: 999px; background: var(--leise); color: #FFFFFF; font-size: .7rem; font-weight: 700; line-height: 20px; text-align: center; }
+.mini__text { display: flex; flex-direction: column; min-width: 0; font-size: .9rem; }
+.mini__preis { font-weight: 700; }
+
+.mitte { max-width: 560px; margin: 24px auto; text-align: center; }
+.mitte.box { margin-bottom: 48px; }
+.betrag { margin: 0; font-size: 2.6rem; font-weight: 800; }
+.mitte .hinweis { margin: 18px 0; text-align: left; }
+.knopfreihe { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+.ergebnis { display: inline-flex; align-items: center; justify-content: center; width: 72px; height: 72px; border-radius: 999px; background: var(--minze); color: #2F7D5A; font-size: 2.2rem; font-weight: 800; animation: rein .4s ease-out; }
+.ergebnis--aus { background: #FDECEC; color: #B42318; }
+.bestellung { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 24px; align-items: start; margin-bottom: 48px; }
+.bestellung__kopf { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 16px; }
+.gross { font-size: 1.6rem; }
+.status { padding: 4px 12px; border-radius: 999px; font-size: .8rem; font-weight: 700; }
+.status--ok { background: var(--minze); color: #1F5C40; }
+.status--offen { background: var(--himmel); color: #24456E; }
+.status--aus { background: #FDECEC; color: #B42318; }
+address { margin-bottom: 18px; font-style: normal; line-height: 1.6; }
+.bestellung .summe { margin-top: 14px; }
+
+@media (max-width: 860px) {
+  .bestellung { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .schritte { font-size: 0; gap: 4px; }
+  .schritte__punkt { font-size: .8rem; }
+  .felder-reihe { grid-template-columns: 1fr; gap: 0; }
+}
+.mitte h1 { font-size: 1.8rem; margin: .2em 0; }
+.bestellung .mini { padding-bottom: 0; border-bottom: 0; }
+@media (max-width: 640px) { .warenkorb__zahl { top: 2px; right: 2px; } }

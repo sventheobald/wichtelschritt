@@ -43,6 +43,7 @@ GPT-6.3 Astra für Produktbilder und Logo.
 | 18.12.2026 | Kopfzeile und Warenkorb-Animation | Symbol-Knöpfe mit Zähler, Flug-Animation, bleibende Bestätigung, Rücksicht auf reduzierte Bewegung durch Claude, angelehnt an Hinweise von Baymard und Nielsen Norman Group | Anforderung gestellt, Ergebnis im Browser geprüft | 45 von 45 Tests bestanden | |
 | 18.12.2026 | Produktgalerie | Zusatzbilder je Artikel erzeugt mit GPT-6.3 Astra (Seiten- und Draufsichten als KI-Rekonstruktion, übrige als Ausschnitte der Originalbilder); Umwandlung in WebP (90 MB auf 4,7 MB), Galerie mit Vorschaubildern und Test durch Claude | Bilder erstellen lassen und bereitgestellt | 46 von 46 Tests bestanden | |
 | 18.12.2026 | Warenkorb und Kopfzeile neu gestaltet | Warenkorb als Karten mit Produktbild, Mengen-Stepper, Papierkorb-Symbol, Zusammenfassung mit Fortschrittsbalken bis zum kostenlosen Versand; Kopfzeile zweireihig, durch Claude | Gestaltung als zu altmodisch bemängelt, Ergebnis geprüft | 46 von 46 Tests bestanden, Screenshots Desktop und Handy | |
+| 18.12.2026 | Kaufablauf einheitlich gestaltet | Schrittanzeige (Warenkorb, Adresse, Zahlung, Fertig), Kasse zweispaltig mit Artikelübersicht, Zahlungsseite und Bestellbestätigung mit Produktbildern durch Claude | Anforderung gestellt | 46 von 46 Tests bestanden, kompletter Bestellablauf per Screenshot auf Desktop und Handy geprüft | |
 
 ## Was nicht auf Anhieb stimmte
 

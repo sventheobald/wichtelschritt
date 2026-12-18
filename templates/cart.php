@@ -10,7 +10,7 @@ $icon = fn (string $d) => '<svg class="icon" aria-hidden="true" viewBox="0 0 24 
   <p class="lead">Kleine Füße warten auf große Schritte. Stöbere in unseren Lauflernschuhen.</p>
   <a class="btn" href="/kategorie/lauflernschuhe">Lauflernschuhe entdecken</a>
 </section>
-<?php else: ?>
+<?php else: $schritt = 1; include __DIR__ . '/_schritte.php'; ?>
 <h1>Warenkorb <span class="leise">(<?= $anzahl ?> Artikel)</span></h1>
 
 <div class="korb">

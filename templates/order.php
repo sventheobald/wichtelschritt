@@ -1,36 +1,47 @@
 <?php
 $title = 'Bestellung ' . $order['id'];
-$statusText = [
-    'pending_payment' => 'Zahlung offen',
-    'paid'            => 'Bezahlt – wird verpackt',
-    'shipped'         => 'Versendet',
-    'cancelled'       => 'Storniert',
-][$order['status']] ?? $order['status'];
+[$statusText, $statusKlasse] = [
+    'pending_payment' => ['Zahlung offen', 'status--offen'],
+    'paid'            => ['Bezahlt, wird verpackt', 'status--ok'],
+    'shipped'         => ['Versendet', 'status--ok'],
+    'cancelled'       => ['Storniert', 'status--aus'],
+][$order['status']] ?? [$order['status'], ''];
+$posten = array_map(fn ($i) => [
+    'bild' => $i['image_path'], 'name' => $i['product_name'], 'size' => $i['size'],
+    'menge' => $i['quantity'], 'gesamt' => $i['unit_price_cents'] * $i['quantity'],
+], $items);
 ?>
-<?php if ($order['status'] === 'paid'): ?>
-<h1>Danke für deine Bestellung!</h1>
-<p>Eine Bestätigung geht an <?= e($order['email']) ?> (im Demo-Shop wird keine E-Mail verschickt).</p>
-<?php elseif ($order['status'] === 'cancelled'): ?>
-<h1>Bestellung storniert</h1>
-<p>Die Zahlung wurde abgebrochen. Es wurde nichts berechnet.</p>
-<?php else: ?>
-<h1>Bestellung <?= (int) $order['id'] ?></h1>
-<?php endif; ?>
+<?php if ($order['status'] !== 'cancelled'): $schritt = 4; include __DIR__ . '/_schritte.php'; endif; ?>
 
-<p>Bestellnummer: <strong><?= (int) $order['id'] ?></strong> · Status: <?= e($statusText) ?></p>
-<table class="liste">
-  <thead><tr><th>Artikel</th><th>Größe</th><th>Menge</th><th>Preis</th></tr></thead>
-  <tbody>
-  <?php foreach ($items as $item): ?>
-    <tr>
-      <td data-label="Artikel"><?= e($item['product_name']) ?></td>
-      <td data-label="Größe"><?= e($item['size']) ?></td>
-      <td data-label="Menge"><?= (int) $item['quantity'] ?></td>
-      <td data-label="Preis"><?= e(format_euro($item['unit_price_cents'] * $item['quantity'])) ?></td>
-    </tr>
-  <?php endforeach; ?>
-  </tbody>
-</table>
-<p><strong>Gesamt inkl. Versand: <?= e(format_euro($order['total_cents'])) ?></strong></p>
-<p>Lieferadresse: <?= e($order['ship_name']) ?>, <?= e($order['ship_street']) ?>, <?= e($order['ship_zip']) ?> <?= e($order['ship_city']) ?></p>
-<p><a href="/">Weiter einkaufen</a></p>
+<section class="mitte">
+  <?php if ($order['status'] === 'cancelled'): ?>
+  <div class="ergebnis ergebnis--aus" aria-hidden="true">×</div>
+  <h1>Bestellung storniert</h1>
+  <p class="lead">Die Zahlung wurde abgebrochen. Es wurde nichts berechnet, die Ware ist wieder freigegeben.</p>
+  <?php elseif ($order['status'] === 'pending_payment'): ?>
+  <h1>Bestellung <?= (int) $order['id'] ?></h1>
+  <p class="lead">Die Zahlung steht noch aus.</p>
+  <?php else: ?>
+  <div class="ergebnis" aria-hidden="true">✓</div>
+  <h1>Danke für deine Bestellung!</h1>
+  <p class="lead">Eine Bestätigung geht an <?= e($order['email']) ?>. Im Demo-Shop wird keine E-Mail verschickt.</p>
+  <?php endif; ?>
+</section>
+
+<div class="bestellung">
+  <section class="box">
+    <div class="bestellung__kopf">
+      <div><span class="klein">Bestellnummer</span><br><strong class="gross"><?= (int) $order['id'] ?></strong></div>
+      <span class="status <?= $statusKlasse ?>"><?= e($statusText) ?></span>
+    </div>
+    <?php include __DIR__ . '/_posten_klein.php'; ?>
+    <dl class="summe">
+      <dt class="summe__gesamt">Gesamt inkl. Versand</dt><dd class="summe__gesamt"><?= e(format_euro($order['total_cents'])) ?></dd>
+    </dl>
+  </section>
+  <section class="box">
+    <h2 class="h-klein">Lieferadresse</h2>
+    <address><?= e($order['ship_name']) ?><br><?= e($order['ship_street']) ?><br><?= e($order['ship_zip']) ?> <?= e($order['ship_city']) ?></address>
+    <a class="btn btn--breit" href="/">Weiter einkaufen</a>
+  </section>
+</div>

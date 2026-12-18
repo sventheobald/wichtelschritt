@@ -273,7 +273,12 @@ function order_by_id(int $id): ?array
 
 function order_items(int $orderId): array
 {
-    return query('SELECT product_name, size, unit_price_cents, quantity FROM order_items WHERE order_id = ? ORDER BY id',
+    // Das Bild kommt über die Variante dazu; fehlt sie inzwischen, bleibt es leer (LEFT JOIN)
+    return query('SELECT i.product_name, i.size, i.unit_price_cents, i.quantity, p.image_path
+                    FROM order_items i
+                    LEFT JOIN product_variants v ON v.id = i.variant_id
+                    LEFT JOIN products p ON p.id = v.product_id
+                   WHERE i.order_id = ? ORDER BY i.id',
         [$orderId])->fetchAll();
 }
 

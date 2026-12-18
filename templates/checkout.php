@@ -1,48 +1,59 @@
-<?php $title = 'Kasse'; ?>
+<?php $title = 'Kasse'; $schritt = 2; include __DIR__ . '/_schritte.php'; ?>
 <h1>Kasse</h1>
 <?php if ($errors): ?>
-<div class="hinweis" role="alert">
+<div class="fehlerbox" role="alert">
+  <strong>Bitte prüfe deine Angaben:</strong>
   <ul><?php foreach ($errors as $fehler): ?><li><?= e($fehler) ?></li><?php endforeach; ?></ul>
 </div>
 <?php endif; ?>
 
-<form method="post" action="/kasse">
+<form class="korb" method="post" action="/kasse">
   <?= csrf_field() ?>
-  <h2>Lieferadresse</h2>
-  <?php if (!isset($_SESSION['user_id'])): ?>
-  <p class="klein">Du bestellst als Gast. <a href="/anmelden">Anmelden</a> ist nicht nötig.</p>
-  <?php endif; ?>
-  <div class="feld"><label for="email">E-Mail (für die Bestellbestätigung)</label>
-    <input id="email" name="email" type="email" required maxlength="200" value="<?= e($daten['email']) ?>" autocomplete="email"></div>
-  <div class="feld"><label for="name">Vor- und Nachname</label>
-    <input id="name" name="name" required maxlength="200" value="<?= e($daten['name']) ?>" autocomplete="name"></div>
-  <div class="feld"><label for="street">Straße und Hausnummer</label>
-    <input id="street" name="street" required maxlength="200" value="<?= e($daten['street']) ?>" autocomplete="street-address"></div>
-  <div class="feld"><label for="zip">Postleitzahl</label>
-    <input id="zip" name="zip" required inputmode="numeric" pattern="\d{5}" maxlength="5" value="<?= e($daten['zip']) ?>" autocomplete="postal-code"></div>
-  <div class="feld"><label for="city">Ort</label>
-    <input id="city" name="city" required maxlength="200" value="<?= e($daten['city']) ?>" autocomplete="address-level2"></div>
+  <div class="kasse">
+    <section class="box">
+      <h2 class="h-klein">Kontakt</h2>
+      <?php if (!isset($_SESSION['user_id'])): ?>
+      <p class="klein">Du bestellst als Gast. Ein Kundenkonto ist nicht nötig. <a href="/anmelden">Anmelden</a></p>
+      <?php endif; ?>
+      <div class="feld"><label for="email">E-Mail (für die Bestellbestätigung)</label>
+        <input id="email" name="email" type="email" required maxlength="200" value="<?= e($daten['email']) ?>" autocomplete="email"></div>
+    </section>
 
-  <h2>Deine Bestellung</h2>
-  <table class="liste">
-    <thead><tr><th>Artikel</th><th>Größe</th><th>Menge</th><th>Preis</th></tr></thead>
-    <tbody>
-    <?php foreach ($positionen as $pos): ?>
-      <tr>
-        <td data-label="Artikel"><?= e($pos['name']) ?></td>
-        <td data-label="Größe"><?= e($pos['size']) ?></td>
-        <td data-label="Menge"><?= (int) $pos['menge'] ?></td>
-        <td data-label="Preis"><?= e(format_euro($pos['gesamt'])) ?></td>
-      </tr>
-    <?php endforeach; ?>
-    </tbody>
-  </table>
-  <p>Zwischensumme: <?= e(format_euro($summe)) ?><br>
-  Versand: <?= $versand ? e(format_euro($versand)) : 'kostenlos' ?><br>
-  <strong>Gesamt: <?= e(format_euro($summe + $versand)) ?></strong> (inkl. MwSt.)</p>
-  <p>Zahlungsart: PayPal (Simulation, es wird kein Geld bewegt)</p>
+    <section class="box">
+      <h2 class="h-klein">Lieferadresse</h2>
+      <div class="feld"><label for="name">Vor- und Nachname</label>
+        <input id="name" name="name" required maxlength="200" value="<?= e($daten['name']) ?>" autocomplete="name"></div>
+      <div class="feld"><label for="street">Straße und Hausnummer</label>
+        <input id="street" name="street" required maxlength="200" value="<?= e($daten['street']) ?>" autocomplete="street-address"></div>
+      <div class="felder-reihe">
+        <div class="feld feld--plz"><label for="zip">PLZ</label>
+          <input id="zip" name="zip" required inputmode="numeric" pattern="\d{5}" maxlength="5" value="<?= e($daten['zip']) ?>" autocomplete="postal-code"></div>
+        <div class="feld"><label for="city">Ort</label>
+          <input id="city" name="city" required maxlength="200" value="<?= e($daten['city']) ?>" autocomplete="address-level2"></div>
+      </div>
+    </section>
 
-  <label><input type="checkbox" name="agb" value="1" required>
-    Ich habe die <a href="#">AGB</a> und die <a href="#">Widerrufsbelehrung</a> gelesen.</label>
-  <p><button class="btn btn--breit" type="submit">Zahlungspflichtig bestellen</button></p>
+    <section class="box">
+      <h2 class="h-klein">Zahlungsart</h2>
+      <div class="zahlart">
+        <span class="zahlart__punkt" aria-hidden="true"></span>
+        <div><strong>PayPal</strong><br><span class="klein">Simulation, es wird kein Geld bewegt</span></div>
+      </div>
+    </section>
+  </div>
+
+  <aside class="korb__summe" aria-label="Deine Bestellung">
+    <h2 class="h-klein">Deine Bestellung</h2>
+    <?php $posten = $positionen; include __DIR__ . '/_posten_klein.php'; ?>
+    <dl class="summe">
+      <dt>Zwischensumme</dt><dd><?= e(format_euro($summe)) ?></dd>
+      <dt>Versand</dt><dd><?= $versand ? e(format_euro($versand)) : 'kostenlos' ?></dd>
+      <dt class="summe__gesamt">Gesamt</dt><dd class="summe__gesamt"><?= e(format_euro($summe + $versand)) ?></dd>
+    </dl>
+    <p class="klein">inkl. MwSt.</p>
+    <label class="haken"><input type="checkbox" name="agb" value="1" required>
+      <span>Ich habe die <a href="#">AGB</a> und die <a href="#">Widerrufsbelehrung</a> gelesen.</span></label>
+    <button class="btn btn--breit" type="submit">Zahlungspflichtig bestellen</button>
+    <a class="weiter" href="/warenkorb">← Zurück zum Warenkorb</a>
+  </aside>
 </form>
